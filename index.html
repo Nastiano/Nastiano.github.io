@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ignacio Hormazabal — Software developer</title>
+    <meta
+      name="description"
+      content="Computer Science graduate building digital products across frontend, backend and interface design."
+    />
+    <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the stored theme and language before the first paint to avoid a flash.
+      ;(function () {
+        try {
+          var root = document.documentElement
+          var theme = localStorage.getItem('ih.theme')
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          root.dataset.theme = theme
+          var lang = localStorage.getItem('ih.lang')
+          if (lang === 'en' || lang === 'es') root.lang = lang
+        } catch (error) {
+          /* storage unavailable: keep defaults */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        Ignacio Hormazabal — Computer Science graduate, software developer (Chile). This site needs JavaScript.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
