@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Footer } from '../components/Footer/Footer.tsx'
 import { FitLines } from '../components/FitLines/FitLines.tsx'
 import { Header } from '../components/Header/Header.tsx'
+import { DemoButton } from '../components/DemoButton/DemoButton.tsx'
 import { ProjectPreview } from '../components/Work/ProjectPreview.tsx'
 import { site } from '../config/site.ts'
 import { caseStudies } from '../data/case-studies.ts'
@@ -96,6 +97,14 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
                 <dd>{m.work.status[project.status]}</dd>
               </div>
             </dl>
+            <div className={styles.actions}>
+              {project.status === 'live' && <DemoButton repo={project.repo} />}
+              <a className={cx('link', styles.sourceLink)} href={`https://github.com/${site.githubUser}/${project.repo}`} target="_blank" rel="noopener">
+                {m.work.source}
+                <span className="sr-only"> {m.work.newTab}</span>
+              </a>
+              <span className={styles.modeNote}>{m.work.dataMode[project.dataMode]}</span>
+            </div>
           </header>
 
           <figure className={styles.cover}>

@@ -40,7 +40,7 @@
   transition: transform var(--dur-reveal) var(--ease-out) calc(var(--i) * 90ms);
 }
 
-/* Inspecting a fitted line: outline plus its live width-axis value and size. */
+/* Hovering a fitted line (fine pointers): outline plus its live width-axis value and size. */
 .line::before,
 .line::after {
   position: absolute;
@@ -77,7 +77,3 @@
   }
 }
 
-:root[data-inspect='on'] .fit[data-phase='settled'] .line::before,
-:root[data-inspect='on'] .fit[data-phase='settled'] .line::after {
-  opacity: 1;
-}

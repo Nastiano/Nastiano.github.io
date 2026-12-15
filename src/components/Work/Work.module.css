@@ -348,8 +348,7 @@
   margin-top: var(--space-1);
 }
 
-/* Demo and source links sit above the card's stretched link, so each stays its own target. */
-.demo,
+/* The source link sits above the card's stretched link, so it stays its own target (the demo button does the same). */
 .source {
   position: relative;
   z-index: 2;
@@ -362,26 +361,6 @@
   text-decoration: none;
 }
 
-.demo {
-  padding: 0 0.95rem;
-  background: var(--ink);
-  color: var(--paper);
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-.demo:hover {
-  background: var(--signal);
-}
-
-.arrow {
-  display: inline-block;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.demo:hover .arrow,
-.demo:focus-visible .arrow {
-  transform: translate(2px, -2px);
-}
 
 .source {
   color: var(--ink);
@@ -395,7 +374,6 @@
   text-decoration-color: var(--ink);
 }
 
-.demo:focus-visible,
 .source:focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 3px;

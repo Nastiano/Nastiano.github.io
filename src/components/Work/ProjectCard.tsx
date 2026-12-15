@@ -3,8 +3,8 @@ import type { ProjectEntry } from '../../data/projects.ts'
 import { useI18n } from '../../i18n/context.ts'
 import { Link } from '../../router/Link.tsx'
 import { pathFor } from '../../router/routes.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import { site } from '../../config/site.ts'
+import { DemoButton } from '../DemoButton/DemoButton.tsx'
 import { ProjectPreview } from './ProjectPreview.tsx'
 import { RATIOS } from './layout.ts'
 import styles from './Work.module.css'
@@ -64,13 +64,7 @@ export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardPro
           </p>
           <div className={styles.actions}>
             {project.status === 'live' && (
-              <a className={styles.demo} href={`${site.pagesOrigin}/${project.repo}/`} target="_blank" rel="noopener">
-                {m.work.demo}
-                <span className={styles.arrow} aria-hidden="true">
-                  ↗
-                </span>
-                <span className="sr-only"> {m.work.newTab}</span>
-              </a>
+              <DemoButton repo={project.repo} />
             )}
             <a className={styles.source} href={`https://github.com/${site.githubUser}/${project.repo}`} target="_blank" rel="noopener">
               {m.work.source}
@@ -81,11 +75,6 @@ export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardPro
             </span>
           </div>
         </div>
-        <SpecOverlay
-          target={cardRef}
-          name="<ProjectCard />"
-          detail={`span ${spanDesktop}  ratio ${RATIOS[spanDesktop].replace(/ /g, '')}`}
-        />
       </article>
     </li>
   )

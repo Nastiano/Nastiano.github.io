@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { useI18n } from '../../i18n/context.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import styles from './Sections.module.css'
 
 /** The steps are a real sequence, so they are numbered; the track fills as the section scrolls by. */
@@ -30,7 +29,6 @@ export function Process() {
           </ol>
         </div>
       </div>
-      <SpecOverlay target={ref} name="<Process />" detail="scroll-driven track" inside />
     </section>
   )
 }

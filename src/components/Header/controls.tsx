@@ -4,9 +4,7 @@ import { useI18n } from '../../i18n/context.ts'
 import { LANGS } from '../../i18n/index.ts'
 import { cx, useMounted } from '../../lib/hooks.ts'
 import { formatClock, msToNextMinute, utcOffsetLabel } from '../../lib/time.ts'
-import { useSpec } from '../../spec/context.ts'
 import { useTheme } from '../../theme/context.ts'
-import { FrameMark } from '../Wordmark/Wordmark.tsx'
 import styles from './controls.module.css'
 
 export function LanguageSelector({ className }: { className?: string }) {
@@ -54,23 +52,6 @@ export function ThemeToggle({ className }: { className?: string }) {
   )
 }
 
-export function InspectToggle({ className, showLabel = true }: { className?: string; showLabel?: boolean }) {
-  const { enabled, toggle } = useSpec()
-  const { m } = useI18n()
-  return (
-    <button
-      type="button"
-      className={cx(styles.inspect, className)}
-      aria-pressed={enabled}
-      aria-keyshortcuts="i"
-      title={m.inspect.hint}
-      onClick={toggle}
-    >
-      <FrameMark className={styles.inspectIcon} />
-      <span className={showLabel ? undefined : 'sr-only'}>{m.inspect.label}</span>
-    </button>
-  )
-}
 
 function subscribeMinute(callback: () => void): () => void {
   let interval = 0

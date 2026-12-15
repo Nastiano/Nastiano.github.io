@@ -21,7 +21,7 @@ describe('home page', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Diseño interfaces. Desarrollo soluciones.' })).toBeTruthy()
     expect(screen.getAllByRole('link', { name: 'Trabajo' }).length).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { level: 2, name: 'Proyectos Seleccionados' })).toBeTruthy()
-    expect(screen.getAllByRole('link', { name: /^Ver demo en vivo/ })).toHaveLength(10)
+    expect(screen.getAllByRole('link', { name: /^Ir a la demo/ })).toHaveLength(10)
   })
 
   it('links every card to its own live demo and repository, with a real screenshot', () => {
@@ -30,7 +30,7 @@ describe('home page', () => {
     const cards = screen.getAllByRole('article')
     expect(cards).toHaveLength(10)
     cards.forEach((card, i) => {
-      const demo = within(card).getByRole('link', { name: /^View live demo/ })
+      const demo = within(card).getByRole('link', { name: /^Go to demo/ })
       expect(demo.getAttribute('href')).toBe(`https://nastiano.github.io/${repos[i]}/`)
       expect(demo.getAttribute('target')).toBe('_blank')
       expect(within(card).getByRole('link', { name: /^View source/ }).getAttribute('href')).toBe(`https://github.com/Nastiano/${repos[i]}`)
@@ -63,17 +63,12 @@ describe('home page', () => {
     expect(localStorage.getItem('ih.theme')).toBe('dark')
   })
 
-  it('reveals component specs in Inspect mode, also from the keyboard', async () => {
+  it('has no Inspect control and ignores the old I shortcut', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getAllByRole('button', { name: 'Inspect' })[0])
-
-    expect(document.documentElement.dataset.inspect).toBe('on')
-    expect(screen.getAllByText('<ProjectCard />')).toHaveLength(10)
-
+    expect(screen.queryByRole('button', { name: /inspect/i })).toBeNull()
     await user.keyboard('i')
-    expect(document.documentElement.dataset.inspect).toBe('off')
-    expect(screen.queryByText('<ProjectCard />')).toBeNull()
+    expect(document.documentElement.dataset.inspect).toBeUndefined()
   })
 
   it('shows the contact details provided and the education details', () => {

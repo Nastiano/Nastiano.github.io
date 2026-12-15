@@ -61,7 +61,7 @@ test('home layout holds on this screen', async ({ page }, testInfo) => {
 
   await page.screenshot({ path: `test-results/screens/${testInfo.project.name}.png` })
 
-  // The opening redlines fade once the intro is over (they stay only in Inspect mode).
+  // The opening redlines fade once the intro is over and do not come back.
   await expect(page.locator('#hero-title [data-active]')).toHaveAttribute('data-active', 'false', { timeout: 6_000 })
 
   // Spanish copy re-fits in place, without a reload, and still fits this screen.

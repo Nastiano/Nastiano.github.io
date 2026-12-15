@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { useI18n } from '../../i18n/context.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import styles from './Sections.module.css'
 
 export function Toolkit() {
@@ -28,7 +27,6 @@ export function Toolkit() {
           ))}
         </div>
       </div>
-      <SpecOverlay target={ref} name="<Toolkit />" inside />
     </section>
   )
 }

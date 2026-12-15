@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { InspectToggle, LanguageSelector, ThemeToggle } from '../components/Header/controls.tsx'
+import { LanguageSelector, ThemeToggle } from '../components/Header/controls.tsx'
 import { Monogram, Wordmark } from '../components/Wordmark/Wordmark.tsx'
 import { useI18n } from '../i18n/context.ts'
 import { contrastRatio } from '../lib/contrast.ts'
@@ -112,7 +112,6 @@ export function BrandBoard() {
           </Link>
           <div className={styles.topControls}>
             <LanguageSelector />
-            <InspectToggle />
             <ThemeToggle />
           </div>
         </div>

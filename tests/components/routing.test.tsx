@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { App } from '../../src/App.tsx'
@@ -53,7 +53,10 @@ describe('routing', () => {
     render(<App />)
     expect(screen.getByText('Deployment status')).toBeTruthy()
     expect(screen.getAllByText('Not applicable').length).toBeGreaterThan(0)
-    expect(screen.getByText('No backend · data stays in your browser')).toBeTruthy()
+    expect(screen.getAllByText('No backend · data stays in your browser').length).toBeGreaterThan(0)
+    const head = within(screen.getByRole('heading', { level: 1 }).closest('header') as HTMLElement)
+    expect(head.getByRole('link', { name: /^Go to demo/ }).getAttribute('href')).toBe('https://nastiano.github.io/ledger-finance-mvp/')
+    expect(head.getByRole('link', { name: /^View source/ }).getAttribute('href')).toBe('https://github.com/Nastiano/ledger-finance-mvp')
     expect(screen.getByRole('link', { name: /nastiano\.github\.io\/ledger-finance-mvp\// }).getAttribute('href')).toBe('https://nastiano.github.io/ledger-finance-mvp/')
     expect(screen.getByRole('link', { name: /github\.com\/Nastiano\/ledger-finance-mvp/ }).getAttribute('href')).toBe('https://github.com/Nastiano/ledger-finance-mvp')
   })

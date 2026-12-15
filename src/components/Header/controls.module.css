@@ -12,8 +12,7 @@
   font-size: var(--text-xs);
 }
 
-.langButton,
-.inspect {
+.langButton {
   min-height: var(--tap);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -30,26 +29,10 @@
 }
 
 .langButton[aria-pressed='true'],
-.langButton:hover,
-.inspect:hover {
+.langButton:hover {
   color: var(--ink);
 }
 
-.inspect {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding-inline: var(--space-2);
-}
-
-.inspectIcon {
-  width: 0.9rem;
-  height: 0.9rem;
-}
-
-.inspect[aria-pressed='true'] {
-  color: var(--signal);
-}
 
 .iconButton {
   display: inline-grid;

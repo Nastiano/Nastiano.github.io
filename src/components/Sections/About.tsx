@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { site } from '../../config/site.ts'
 import { useI18n } from '../../i18n/context.ts'
 import { cx } from '../../lib/hooks.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import styles from './Sections.module.css'
 
 export function About() {
@@ -67,7 +66,6 @@ export function About() {
           </div>
         </div>
       </div>
-      <SpecOverlay target={ref} name="<About />" inside />
     </section>
   )
 }

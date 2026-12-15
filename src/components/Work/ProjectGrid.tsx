@@ -3,7 +3,6 @@ import { flushSync } from 'react-dom'
 import { countByFilter, filterProjects, projects, type Filter } from '../../data/projects.ts'
 import { useI18n } from '../../i18n/context.ts'
 import { cx, usePrefersReducedMotion } from '../../lib/hooks.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import { desktopSpans, tabletSpans } from './layout.ts'
 import { ProjectCard } from './ProjectCard.tsx'
 import { ProjectFilter } from './ProjectFilter.tsx'
@@ -52,7 +51,6 @@ export function ProjectGrid() {
           ))}
         </ul>
       </div>
-      <SpecOverlay target={sectionRef} name="<ProjectGrid />" detail={`${visible.length} items  12-col rhythm`} inside />
     </section>
   )
 }

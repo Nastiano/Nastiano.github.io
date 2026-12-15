@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useI18n } from '../../i18n/context.ts'
 import { Link } from '../../router/Link.tsx'
 import { Wordmark } from '../Wordmark/Wordmark.tsx'
-import { Availability, InspectToggle, LanguageSelector, LocalTime, ThemeToggle } from './controls.tsx'
+import { Availability, LanguageSelector, LocalTime, ThemeToggle } from './controls.tsx'
 import { useNavLinks } from './navLinks.ts'
 import styles from './Header.module.css'
 
@@ -70,7 +70,6 @@ export function MobileMenu() {
         </nav>
         <div className={styles.dialogControls}>
           <LanguageSelector />
-          <InspectToggle />
           <ThemeToggle />
         </div>
         <div className={styles.dialogMeta}>

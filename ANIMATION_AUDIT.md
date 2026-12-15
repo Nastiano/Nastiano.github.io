@@ -18,10 +18,11 @@ Rules applied: animate `transform` and `opacity` for anything that moves; colour
 | Theme switch | Cross-fade between themes | View Transition, `opacity` | Theme button | Instant | Keep |
 | Mobile menu | Panel wipes down; items rise, staggered | `clip-path` (panel), `opacity` + `transform` (items) | Menu button | Instant | Keep. `clip-path` is not compositor-only, but it runs once per opening, briefly, on one panel. Frame timing is not measured here |
 | Process timeline | Line fills as it scrolls into view | `transform: scaleX` with scroll-driven `animation-timeline: view()` | Scroll (supporting browsers only) | Not applied (`no-preference` guard) | Keep |
-| Inspect mode | Overlay labels fade in | `opacity` | `I` key / button | Instant | Keep |
 | Links, buttons, inputs | Colour, border and underline changes | `color`, `background-color`, `border-color`, `background-size`, `text-decoration-color` | Hover / focus | Instant | Keep: paint-only, ≤ 200 ms |
 
 Global safety net: under reduced motion every transition and animation in the site runs for 1 ms and at most once (`src/styles/base.css`). JavaScript-driven motion (canvas, ticker, View Transitions) checks the same media query itself.
+
+Update after Phase 8: the Inspect mode (button and `I` shortcut) was removed at the owner's request.
 
 **Change made:** removed the unused procedural wireframe cover component (`src/components/Wireframe/`, its draw code and the `wireframe` field in the project data). Real screenshots replaced it in Phase 2; it no longer rendered anywhere but was still compiled into the type graph.
 

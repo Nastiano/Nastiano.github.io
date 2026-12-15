@@ -13,7 +13,7 @@ Status: **CP1 proposal**, awaiting owner approval. Values marked *measured* come
 Every interface carries an invisible layer that engineers read and users never see: grids, measurements, tokens, component names. The portfolio is a quiet editorial surface that can **reveal its own specification**:
 
 - On load, the headline is set, fitted to the screen and briefly measured with redlines — one orchestrated moment.
-- An **Inspect** toggle (header, or the `I` key) shows the 12-column grid, live type metrics and component names anywhere on the site.
+- Hovering a headline with a mouse shows its live type metrics (width-axis value and size). The former Inspect toggle was removed in December 2026 at the owner's request.
 - The portfolio becomes its first case study: it shows how it is built while it is being looked at.
 
 ## 3. Reference analysis — atelierbysebas.com/shop
@@ -22,7 +22,7 @@ Every interface carries an invisible layer that engineers read and users never s
 |---|---|---|
 | Editorial layout, negative space | Generous white space, few elements per view | 12-column grid, flush-left text, sections separated by space before rules |
 | Large expressive type | All-caps headings, big CTAs | Uppercase display set in Archivo and **fitted line-by-line with the width axis** |
-| Minimal navigation | Three items + CTA | Four anchors + EN/ES + Inspect + theme; mobile menu as a native modal dialog |
+| Minimal navigation | Three items + CTA | Four anchors + EN/ES + theme; mobile menu as a native modal dialog |
 | Live/local detail | "LOCAL/" label with a live clock | Local time in Chile with UTC offset — useful for remote hiring |
 | Horizontal typography | Repeating announcement strip | Brief's ticker, speed and direction follow scroll velocity; pausable |
 | Product-oriented presentation | Square product imagery, price, "SHOP NOW" | Ten products with varied proportions, wireframe covers now, real screenshots after build |
@@ -56,7 +56,7 @@ Contrast (WCAG 2.x): `#777777` on paper was 4.07:1 (fails AA body text) → `#66
   - Headings: 800, width 88%, `clamp(40px → 112px)`.
   - Text: 400/500, width 100%, 16–18px, leading 1.5, measure ≤ 62ch.
   - Labels (only where the brief pins uppercase: nav, filters): 600, width 112%, tracking +0.06em.
-- **JetBrains Mono** — only inside the Inspect layer, because that content is code (CSS values, component names). It downloads only when shown.
+- **JetBrains Mono** — only for the live type metrics shown on headlines, because that content is code. It downloads only when shown.
 
 ### Space, grid, breakpoints
 
@@ -75,7 +75,7 @@ Contrast (WCAG 2.x): `#777777` on paper was 4.07:1 (fails AA body text) → `#66
 
 Desktop 1440:
 ```
-IGNACIO HORMAZABAL®   Chile 20:18 UTC−3   ● Open to work      WORK ABOUT TOOLKIT CONTACT   EN/ES  Inspect  ◐
+IGNACIO HORMAZABAL®   Chile 20:18 UTC−3   ● Open to work      WORK ABOUT TOOLKIT CONTACT   EN/ES  ◐
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 DESIGNING INTERFACES.                       ← fitted to full width (width axis)
 ENGINEERING SOLUTIONS.                      ← fitted to full width
@@ -132,7 +132,7 @@ Alignment: flush-left, ragged-right text; display lines are justified by the wid
 ## 6. Principles
 
 1. The work is the subject; everything else stays quiet. One signature: the spec layer.
-2. Type is engineered, not decorated: lines are fitted with the width axis, and Inspect shows the numbers.
+2. Type is engineered, not decorated: lines are fitted with the width axis, and hovering a headline shows the numbers.
 3. Signal blue means selected, focused or inspected (plus the live availability dot).
 4. Honest content: placeholders say they are placeholders; wireframes are labelled wireframes; demos are labelled demos.
 5. Motion answers actions. The only unprompted motion is the hero's opening sequence and the brief's ticker (pausable).
@@ -145,7 +145,7 @@ Before building, the plan was compared with what a generic "editorial developer 
 | First idea | Why it was generic | Revised |
 |---|---|---|
 | Inter or Space Grotesk | the default "tech" faces | Archivo, chosen for its 62–125% width axis, which powers line fitting |
-| Monospace for every small label | the most common template tell | Mono only for code inside the Inspect layer |
+| Monospace for every small label | the most common template tell | Mono only for code (headline metrics) |
 | Eyebrow labels and "(01)" before each section | decoration, not information | Removed. Numbers stay only on the ten projects and the six-step process (real sequences) |
 | Wireframes drawing in on scroll on every card | scattered reveal effects | Static, procedurally drawn wireframes; selection frame only on hover |
 | "→" appended to CTAs | template chrome | Plain verbs; an external-link icon only where a link leaves the site |

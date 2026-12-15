@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n/context.ts'
 import type { FitResult } from '../../lib/fit.ts'
 import { cx, usePrefersReducedMotion } from '../../lib/hooks.ts'
-import { useSpec } from '../../spec/context.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import { FitLines } from '../FitLines/FitLines.tsx'
 import styles from './Hero.module.css'
 
@@ -35,7 +33,6 @@ type Intro = 'waiting' | 'measuring' | 'done'
 
 export function Hero() {
   const { m } = useI18n()
-  const { enabled: inspecting } = useSpec()
   const reduced = usePrefersReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
   const [measure, setMeasure] = useState<Measure | null>(null)
@@ -53,7 +50,7 @@ export function Hero() {
     }
   }, [revealed, reduced])
 
-  const redlinesActive = inspecting || (!reduced && intro === 'measuring')
+  const redlinesActive = !reduced && intro === 'measuring'
 
   return (
     <section ref={sectionRef} className={styles.hero} aria-labelledby="hero-title">
@@ -103,7 +100,6 @@ export function Hero() {
           </dl>
         </div>
       </div>
-      <SpecOverlay target={sectionRef} name="<Hero />" detail="row-gap clamp(48px, 9vh, 128px)" inside />
     </section>
   )
 }

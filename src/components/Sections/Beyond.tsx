@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { useI18n } from '../../i18n/context.ts'
 import { cx } from '../../lib/hooks.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import styles from './Sections.module.css'
 
 /** Supplementary interests: kept quieter than the software work on purpose. */
@@ -55,7 +54,6 @@ export function Beyond() {
           </div>
         </div>
       </div>
-      <SpecOverlay target={ref} name="<Beyond />" inside />
     </section>
   )
 }

@@ -9,7 +9,6 @@ import { useRouter } from './router/context.ts'
 import { RouterProvider } from './router/RouterProvider.tsx'
 import { Head } from './seo/Head.tsx'
 import { pageMeta } from './seo/meta.ts'
-import { SpecProvider } from './spec/SpecProvider.tsx'
 import { ThemeProvider } from './theme/ThemeProvider.tsx'
 
 function Page() {
@@ -33,12 +32,10 @@ export function App({ url }: { url?: string }) {
     <RouterProvider url={url}>
       <ThemeProvider>
         <I18nProvider>
-          <SpecProvider>
-            <Backdrop />
-            <div id="top">
-              <Page />
-            </div>
-          </SpecProvider>
+          <Backdrop />
+          <div id="top">
+            <Page />
+          </div>
         </I18nProvider>
       </ThemeProvider>
     </RouterProvider>

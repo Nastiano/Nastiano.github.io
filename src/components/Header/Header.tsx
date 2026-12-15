@@ -3,9 +3,8 @@ import { useI18n } from '../../i18n/context.ts'
 import { cx } from '../../lib/hooks.ts'
 import { Link } from '../../router/Link.tsx'
 import { pathFor } from '../../router/routes.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import { Wordmark } from '../Wordmark/Wordmark.tsx'
-import { Availability, InspectToggle, LanguageSelector, LocalTime, ThemeToggle } from './controls.tsx'
+import { Availability, LanguageSelector, LocalTime, ThemeToggle } from './controls.tsx'
 import { MobileMenu } from './MobileMenu.tsx'
 import { useNavLinks } from './navLinks.ts'
 import styles from './Header.module.css'
@@ -49,13 +48,11 @@ export function Header() {
           </nav>
           <div className={styles.controls}>
             <LanguageSelector />
-            <InspectToggle />
             <ThemeToggle />
           </div>
           <MobileMenu />
         </div>
       </div>
-      <SpecOverlay target={ref} name="<Header />" detail="sticky" inside />
     </header>
   )
 }

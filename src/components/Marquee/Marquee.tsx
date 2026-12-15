@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n/context.ts'
 import { cx, usePrefersReducedMotion } from '../../lib/hooks.ts'
-import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import styles from './Marquee.module.css'
 
 /** CSS px per second at playback rate 1. */
@@ -135,7 +134,6 @@ export function Marquee() {
           </button>
         </div>
       )}
-      <SpecOverlay target={sectionRef} name="<Marquee />" detail="WAAPI  rate follows scroll" inside />
     </section>
   )
 }

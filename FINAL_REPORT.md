@@ -14,6 +14,12 @@ Date: 2026-12-15. Scope: the portfolio and the ten project repositories under gi
 | Quality | Tested per checkpoint | Full matrix re-run. 7 issues found and fixed. Accessibility 100 on every page measured |
 | Publication | First deployment of each repository | All eleven repositories updated with normal pushes. GitHub reports a successful Pages deployment for each latest commit |
 
+## Change requested after Phase 8
+
+- Every project card and every case-study page now has a filled **Go to demo / Ir a la demo** button that opens the live demo in a new tab. Each page also has a *View source* link. Both use one shared `DemoButton` component.
+- The **Inspect** button, its `I` shortcut and the overlay layer were removed. Hovering a headline with a mouse still shows its type metrics.
+- Checks: 92 / 92 unit tests, 60 end-to-end passed (83 skipped by design), lint and types clean.
+
 ## Live addresses
 
 | Project | Demo | Source |

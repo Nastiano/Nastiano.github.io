@@ -11,13 +11,12 @@ Show a body of work in a form that is fast, accessible and honest: every project
 
 ## Key features
 
-- **Selected Projects.** Ten cards with a real screenshot of each demo, a short description, its focus, tags and category, a *View live demo* link (new tab) and a *View source* link. Filters by discipline keep complete rows for every filter.
+- **Selected Projects.** Ten cards with a real screenshot of each demo, a short description, its focus, tags and category, a *Go to demo* button (new tab) and a *View source* link. Filters by discipline keep complete rows for every filter.
 - **Case studies.** One page per project at `/work/<project>/`: overview, problem, objective, users, features, user flow, stack, how its data is stored, deployment status, previous and next project.
 - **About, Toolkit, Process, Beyond software.** Education and profile, tools without skill bars or percentages, a six-step process, and secondary interests kept in their own section.
 - **Contact.** A validated form that hands the message to the visitor's own email app (`mailto:`); the site stores nothing.
 - **Bilingual.** English at `/`, Spanish at `/es/`. The language switch keeps you on the same page; a saved choice (or a Spanish browser on a first visit) is applied before the first paint.
 - **Animated background.** Topographic contour lines that react to the pointer, over soft drifting light. Still when reduced motion is requested.
-- **Inspect mode.** Button or `I` key: layout grid, live type metrics and component names on the live page.
 - **Built for every screen density.** Hairlines snap to whole device pixels; headlines are fitted line by line on the font's width axis.
 - **Accessible.** Keyboard navigation, visible focus, skip link, landmarks, WCAG AA colour contrast (unit-tested), a pause button for the moving ticker, reduced-motion support.
 
@@ -48,8 +47,7 @@ src/
   router/             Routes, History-API navigation, <Link>
   seo/                Per-page <head>: title, description, canonical, hreflang, Open Graph, JSON-LD, llms.txt
   pages/              Home, CaseStudy, BrandBoard, NotFound
-  components/         Header, Hero, Marquee, Work, Sections, Contact, Footer, FitLines, Backdrop
-  spec/               Inspect mode
+  components/         Header, Hero, Marquee, Work, DemoButton, Sections, Contact, Footer, FitLines, Backdrop
   i18n/ theme/        Language and theme providers
   lib/                Fitting, pixel snapping, contrast, time, contact validation, hooks
   config/ data/       Site settings, projects, case studies
