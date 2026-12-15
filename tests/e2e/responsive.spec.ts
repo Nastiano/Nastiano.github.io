@@ -85,6 +85,35 @@ test('home layout holds on this screen', async ({ page }, testInfo) => {
   expect(errors).toEqual([])
 })
 
+test('header labels stay on one line in both languages', async ({ page }) => {
+  const own = page.viewportSize() ?? { width: 0, height: 0 }
+  // Desktop profiles also try the narrowest widths that show the full navigation.
+  const widths = own.width >= 1024 ? [1024, 1280, own.width] : [own.width]
+  for (const width of widths) for (const path of ['/', '/es/']) {
+    await page.setViewportSize({ width, height: own.height })
+    await page.goto(path)
+    await page.waitForTimeout(300)
+    // A visible text run that breaks across lines returns rects with different tops.
+    const wrapped = await page.evaluate(() => {
+      const found: string[] = []
+      for (const control of document.querySelectorAll<HTMLElement>('header a, header button')) {
+        const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const parent = node.parentElement
+          if (!node.textContent?.trim() || !parent || parent.getBoundingClientRect().width <= 1) continue
+          const range = document.createRange()
+          range.selectNodeContents(node)
+          const tops = new Set([...range.getClientRects()].map((rect) => Math.round(rect.top)))
+          if (tops.size > 1) found.push(node.textContent.trim())
+        }
+      }
+      return found
+    })
+    expect(wrapped, `wrapped header labels on ${path} at ${width}px`).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+})
+
 test('filtering keeps complete rows and announces the result', async ({ page }, testInfo) => {
   test.skip((page.viewportSize()?.width ?? 0) < 1024, 'desktop grid only')
   const errors: string[] = []

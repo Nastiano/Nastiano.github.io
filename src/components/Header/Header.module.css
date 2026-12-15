@@ -62,6 +62,8 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
+  /* "Sobre mí" must stay on one line. */
+  white-space: nowrap;
   font-size: var(--text-xs);
   font-weight: 600;
   font-stretch: var(--stretch-label);
