@@ -1,0 +1,220 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  padding-top: env(safe-area-inset-top);
+  background: var(--paper);
+  border-bottom: var(--hairline) solid transparent;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.header[data-scrolled='true'] {
+  border-bottom-color: var(--rule);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: var(--header-h);
+}
+
+.start,
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.end {
+  gap: var(--space-5);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.status,
+.nav,
+.controls {
+  display: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-stretch: var(--stretch-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.controls {
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding-left: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-stretch: var(--stretch-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.menuIcon {
+  position: relative;
+  width: 1.25rem;
+  height: 0.6rem;
+  border-block: 1.5px solid currentColor;
+}
+
+/* The narrowest phones (320px) keep the icon only; the label stays available to screen readers. */
+@media (max-width: 22.49rem) {
+  .menuButton {
+    justify-content: center;
+    width: var(--tap);
+    padding-left: 0;
+  }
+
+  .menuLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 64rem) {
+  .nav,
+  .controls {
+    display: flex;
+  }
+
+  .menuButton {
+    display: none;
+  }
+}
+
+@media (min-width: 80rem) {
+  .status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+}
+
+/* Mobile menu (native modal dialog) */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) max(var(--margin), env(safe-area-inset-right))
+    calc(var(--space-6) + env(safe-area-inset-bottom)) max(var(--margin), env(safe-area-inset-left));
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.dialog:not([open]) {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+.dialog[open] {
+  animation: menu-in var(--dur-slow) var(--ease-out);
+}
+
+.dialogTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.closeButton {
+  min-height: var(--tap);
+  padding-left: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-stretch: var(--stretch-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.dialogNav {
+  flex: 1;
+  padding-block: var(--space-7);
+}
+
+.dialogNav a {
+  display: block;
+  padding-block: var(--space-1);
+  font-size: clamp(3rem, 16vw, 6rem);
+  font-stretch: 72%;
+}
+
+.dialog[open] .dialogNav li {
+  animation: item-in var(--dur-reveal) var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i) * 60ms);
+}
+
+.dialogControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.dialogMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-2);
+}
+
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}

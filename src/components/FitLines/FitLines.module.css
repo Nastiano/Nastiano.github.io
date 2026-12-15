@@ -1,0 +1,80 @@
+.fit {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Each line sits in a mask so it can rise into place; extra block padding keeps accents (Ñ, Ú) unclipped. */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.16em 0.06em;
+  margin-block: -0.16em -0.06em;
+}
+
+.fit[data-phase='settled'] .mask {
+  overflow: visible;
+}
+
+.line {
+  position: relative;
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-size: clamp(2.5rem, 10vw, 10rem);
+  font-variation-settings: 'wdth' 80;
+}
+
+.fit:not([data-reveal='none'])[data-phase='measuring'] .line,
+.fit[data-phase='hidden'] .line {
+  transform: translateY(105%);
+}
+
+.fit[data-phase='revealing'] .line {
+  transform: translateY(0);
+  transition: transform var(--dur-reveal) var(--ease-out) calc(var(--i) * 90ms);
+}
+
+/* Inspecting a fitted line: outline plus its live width-axis value and size. */
+.line::before,
+.line::after {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.line::before {
+  content: '';
+  inset: 0;
+  outline: 1px solid var(--signal);
+  outline-offset: -1px;
+}
+
+.line::after {
+  content: attr(data-metrics);
+  right: 0;
+  bottom: 0;
+  padding: 3px 5px;
+  background: var(--paper);
+  color: var(--signal);
+  font: 500 10.5px/1 var(--font-code);
+  font-stretch: 100%;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: pre;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fit[data-phase='settled'] .line:hover::before,
+  .fit[data-phase='settled'] .line:hover::after {
+    opacity: 1;
+  }
+}
+
+:root[data-inspect='on'] .fit[data-phase='settled'] .line::before,
+:root[data-inspect='on'] .fit[data-phase='settled'] .line::after {
+  opacity: 1;
+}

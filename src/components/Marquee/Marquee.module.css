@@ -1,0 +1,55 @@
+.marquee {
+  position: relative;
+}
+
+.viewport {
+  overflow: hidden;
+  padding-block: var(--space-4) var(--space-3);
+  border-block: var(--hairline) solid var(--ink);
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  font-size: clamp(3rem, 1.6rem + 7vw, 10rem);
+  font-stretch: 72%;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.item,
+.separator {
+  padding-inline: 0.16em;
+}
+
+.separator {
+  font-weight: 300;
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: calc(-1 * (var(--tap) - 0.75rem) / 2);
+  color: var(--graphite);
+}
+
+.pause:hover {
+  color: var(--ink);
+}
+
+.pause svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}

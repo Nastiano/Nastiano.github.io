@@ -1,0 +1,42 @@
+.wordmark {
+  display: inline-flex;
+  align-items: flex-start;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.registered {
+  margin-left: 0.1em;
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 1;
+  transform: translateY(-0.25em);
+}
+
+.frameMark {
+  width: 0.62em;
+  height: 0.62em;
+  flex: none;
+}
+
+.trailing {
+  margin-left: 0.35em;
+  transform: translateY(-0.1em);
+}
+
+.monogramBg {
+  fill: var(--paper);
+}
+
+.monogramFg {
+  fill: var(--ink);
+}
+
+.monogramHandle {
+  fill: var(--signal);
+}

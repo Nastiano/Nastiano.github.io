@@ -1,0 +1,61 @@
+.contact {
+  position: relative;
+  padding-block: var(--section-gap) var(--space-9);
+  border-top: var(--hairline) solid var(--ink);
+}
+
+.channels {
+  margin-top: var(--space-8);
+  row-gap: var(--space-4);
+}
+
+.channel {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  .channel {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .channel {
+    grid-column: span 4;
+  }
+}
+
+.channel dt {
+  font-size: var(--text-sm);
+  color: var(--graphite);
+}
+
+.channel dd {
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: var(--tap);
+}
+
+.external {
+  width: 0.6em;
+  height: 0.6em;
+}
+
+.pending {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--graphite);
+  text-decoration: underline dashed var(--control) 1px;
+  text-underline-offset: 0.3em;
+}
