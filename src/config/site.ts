@@ -25,8 +25,8 @@ export const site = {
   pagesOrigin: 'https://nastiano.github.io',
   links: {
     github: 'https://github.com/Nastiano',
-    email: null as string | null,
-    linkedin: null as string | null,
+    email: 'ignacio.hormazaval@usm.cl' as string | null,
+    linkedin: 'https://www.linkedin.com/in/ignacio-hormazabal-9048b9282' as string | null,
   },
   education: {
     degree: 'Computer Science',

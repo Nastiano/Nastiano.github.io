@@ -121,9 +121,17 @@ test('first-time visitors with a Spanish browser get the Spanish site', async ({
   await context.close()
 })
 
-test('the contact form says why it cannot send yet', async ({ page }) => {
+test('the contact form validates, then hands the message to the email app', async ({ page }) => {
   onlyOnRoutingProjects()
   await page.goto('/#contact')
-  await expect(page.getByText('The form opens your email app once an address is added to the site.')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Write the email' })).toBeDisabled()
+  const submit = page.getByRole('button', { name: 'Write the email' })
+  await expect(submit).toBeEnabled()
+  await submit.click()
+  await expect(page.getByText('Enter your name.')).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused()
+  await page.getByRole('textbox', { name: 'Name' }).fill('Ada Lovelace')
+  await page.getByRole('textbox', { name: 'Your email' }).fill('ada@example.com')
+  await page.getByRole('textbox', { name: 'Message' }).fill('I would like to talk about a project.')
+  await submit.click()
+  await expect(page.getByText(/write to ignacio\.hormazaval@usm\.cl/)).toBeVisible()
 })

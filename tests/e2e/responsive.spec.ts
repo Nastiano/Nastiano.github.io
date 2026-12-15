@@ -127,13 +127,19 @@ test('filtering keeps complete rows and announces the result', async ({ page }, 
   await page.mouse.move(420, 360, { steps: 4 })
   await expect(backdrop).toHaveAttribute('data-running', 'true')
   await expect(backdrop).toHaveAttribute('data-pointer', 'mouse')
-  const drawn = await backdrop.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
-    const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height)
-    let inked = 0
-    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) inked++
-    return inked
-  })
-  expect(drawn, 'contour pixels drawn').toBeGreaterThan(1000)
+  // Frames are redrawn continuously (and the canvas may be resized once on slow machines): poll.
+  await expect
+    .poll(
+      () =>
+        backdrop.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
+          const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height)
+          let inked = 0
+          for (let i = 3; i < data.length; i += 4) if (data[i] > 0) inked++
+          return inked
+        }),
+      { message: 'contour pixels drawn' },
+    )
+    .toBeGreaterThan(1000)
 
   await page.getByRole('button', { name: /^Backend/ }).click()
   await expect(page.getByRole('article')).toHaveCount(3)

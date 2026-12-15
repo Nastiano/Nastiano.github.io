@@ -25,7 +25,7 @@ describe('pageMeta', () => {
       description: expect.any(String),
       url: 'https://nastiano.github.io/',
       address: { '@type': 'PostalAddress', addressCountry: 'CL' },
-      sameAs: ['https://github.com/Nastiano'],
+      sameAs: ['https://github.com/Nastiano', 'https://www.linkedin.com/in/ignacio-hormazabal-9048b9282'],
     })
     expect(pageMeta('en', { name: 'brand' }).jsonLd).toBeNull()
   })

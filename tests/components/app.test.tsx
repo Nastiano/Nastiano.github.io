@@ -59,23 +59,28 @@ describe('home page', () => {
     expect(screen.queryByText('<ProjectCard />')).toBeNull()
   })
 
-  it('labels placeholders instead of inventing contact or education details', () => {
+  it('shows the contact details provided and labels education placeholders', () => {
     render(<App />)
     const contact = within(document.getElementById('contact') as HTMLElement)
-    expect(contact.getAllByText('To be added')).toHaveLength(2)
+    expect(contact.queryByText('To be added')).toBeNull()
     expect(contact.getByRole('link', { name: /github\.com\/Nastiano/ })).toBeTruthy()
+    expect(contact.getByRole('link', { name: /ignacio\.hormazaval@usm\.cl/ }).getAttribute('href')).toBe(
+      'mailto:ignacio.hormazaval@usm.cl',
+    )
+    expect(contact.getByRole('link', { name: /linkedin/i }).getAttribute('href')).toBe(
+      'https://www.linkedin.com/in/ignacio-hormazabal-9048b9282',
+    )
 
     const about = within(document.getElementById('about') as HTMLElement)
     expect(about.getByText('Graduated')).toBeTruthy()
     expect(about.getAllByText('To be added')).toHaveLength(2)
   })
 
-  it('keeps the contact form disabled, with the reason, until an address exists', () => {
+  it('enables the contact form now that the site has an address', () => {
     render(<App />)
-    expect(screen.getByText('The form opens your email app once an address is added to the site.')).toBeTruthy()
-    // Disabled through its <fieldset>, so the whole form is inert.
-    expect(screen.getByRole('button', { name: 'Write the email' }).matches(':disabled')).toBe(true)
-    expect(screen.getByLabelText('Name').matches(':disabled')).toBe(true)
+    expect(screen.queryByText('The form opens your email app once an address is added to the site.')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Write the email' }).matches(':disabled')).toBe(false)
+    expect(screen.getByLabelText('Name').matches(':disabled')).toBe(false)
   })
 
   it('renders every home section in order', () => {
