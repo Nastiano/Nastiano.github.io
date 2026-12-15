@@ -1,4 +1,4 @@
-/* Fixed canvas behind everything: content scrolls over a still dot grid. */
+/* Fixed layer behind everything: the content scrolls over it. */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -8,38 +8,128 @@
   contain: strict;
 }
 
-.dots,
-.spot {
-  background-size: var(--dot-step) var(--dot-step);
-}
-
+/* Engineering-paper dot grid (the light-only style). */
 .dots {
   position: absolute;
   inset: 0;
+  background-size: var(--dot-step) var(--dot-step);
   background-image: radial-gradient(circle, var(--dot) var(--dot-r), transparent calc(var(--dot-r) + 0.75px));
 }
 
-/* Inspector glow: a denser, signal-blue copy of the grid inside a soft circular mask. */
-.spot {
+/*
+ * Coloured light: four soft lights drifting slowly, plus one that follows the pointer.
+ * The opacity sits on the group, so overlapping lights can never tint the paper more than
+ * --light-strength: text contrast is checked against that ceiling (tests/unit/tokens.test.ts).
+ */
+.lights {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(var(--spot-r) * 2);
-  height: calc(var(--spot-r) * 2);
-  background-image: radial-gradient(
-    circle,
-    var(--dot-active) var(--dot-r-active),
-    transparent calc(var(--dot-r-active) + 0.75px)
+  inset: 0;
+  opacity: var(--light-strength);
+}
+
+.light,
+.pointerLight {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--hue) 0%,
+    color-mix(in srgb, var(--hue) 62%, transparent) 30%,
+    color-mix(in srgb, var(--hue) 24%, transparent) 62%,
+    transparent 100%
   );
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%);
-  opacity: 0;
-  transform: translate3d(-9999px, -9999px, 0);
-  transition: opacity var(--dur-slow) var(--ease-out);
   will-change: transform;
 }
 
-.spot[data-visible='true'] {
+.light {
+  width: 72vmax;
+  height: 72vmax;
+  animation: var(--path) var(--period) ease-in-out infinite alternate;
+}
+
+.light:nth-child(1) {
+  --hue: var(--light-1);
+  --path: drift-a;
+  --period: 38s;
+  left: -24vmax;
+  top: -30vmax;
+}
+
+.light:nth-child(2) {
+  --hue: var(--light-2);
+  --path: drift-b;
+  --period: 46s;
+  right: -30vmax;
+  top: -18vmax;
+}
+
+.light:nth-child(3) {
+  --hue: var(--light-3);
+  --path: drift-c;
+  --period: 42s;
+  left: -20vmax;
+  bottom: -38vmax;
+}
+
+.light:nth-child(4) {
+  --hue: var(--light-4);
+  --path: drift-d;
+  --period: 52s;
+  right: -26vmax;
+  bottom: -34vmax;
+  opacity: 0.8;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(22vw, 18vh, 0) scale(1.12);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate3d(-26vw, 24vh, 0) scale(0.92);
+  }
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate3d(28vw, -22vh, 0) scale(1.08);
+  }
+}
+
+@keyframes drift-d {
+  to {
+    transform: translate3d(-20vw, -26vh, 0) scale(1.15);
+  }
+}
+
+.pointerLight {
+  --hue: var(--signal);
+  left: 0;
+  top: 0;
+  width: 44vmax;
+  height: 44vmax;
+  margin: -22vmax 0 0 -22vmax;
+  opacity: 0;
+  transform: translate3d(-100vmax, -100vmax, 0);
+  transition: opacity 700ms var(--ease-out);
+}
+
+.pointerLight[data-visible='true'] {
+  opacity: 0.9;
+}
+
+/* Contour lines: sized by script; fade in once the first frame is drawn. */
+.canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 1400ms var(--ease-out);
+}
+
+.canvas[data-ready='true'] {
   opacity: 1;
 }
 
@@ -50,6 +140,16 @@
   background-image: var(--grain-image);
   background-size: 180px 180px;
   opacity: var(--grain-opacity);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light {
+    animation: none;
+  }
+
+  .pointerLight {
+    display: none;
+  }
 }
 
 @media (forced-colors: active), print {

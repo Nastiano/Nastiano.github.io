@@ -13,6 +13,7 @@ Planned address: **https://nastiano.github.io/** (repository `Nastiano/Nastiano.
 - **About, Toolkit, Process, Beyond software.** Graduate profile with education details marked "To be added" until provided; tools without skill bars or percentages; a six-step process; 3D and cybersecurity kept as quieter, secondary interests.
 - **Contact.** Validated form that hands the message to the visitor's email app (`mailto:`). It stays disabled, with the reason shown, until an email address is added to `src/config/site.ts`.
 - **Bilingual.** English at `/`, Spanish at `/es/`. The language switch keeps you on the same page, and a saved choice (or a Spanish browser on a first visit) is applied before the first paint.
+- **Animated background.** Topographic contour lines that rise under the mouse and ripple under a tap, over soft drifting coloured light (`site.backdrop` also offers either one alone). Still for reduced motion; starts on the first interaction.
 - **Inspect mode.** Button or `I` key: layout grid, live type metrics and component names, the design spec shown on the live page.
 - **Built for every screen density.** Hairlines snap to whole physical pixels at 1×, 2×, 2.625×, 3× and 4.5×; wireframes are drawn at the measured size; headlines are fitted line by line on the font's width axis.
 - **Accessible.** Keyboard navigation, visible focus, skip link, landmark and heading structure, WCAG AA colour contrast (unit-tested), a pause button for the moving ticker, and reduced-motion support.
@@ -55,7 +56,7 @@ To run the end-to-end tests with an installed Chrome instead of Playwright's bun
 
 | To change | Edit |
 |---|---|
-| Email, LinkedIn, education details, availability, ® or frame mark | `src/config/site.ts` |
+| Email, LinkedIn, education details, availability, ® or frame mark, background style | `src/config/site.ts` |
 | Any visible text, in both languages | `src/i18n/en.ts` and `src/i18n/es.ts` (Spanish is type-checked against English, so a missing key fails the build) |
 | Project list, stacks, planned stack and deployment status | `src/data/projects.ts` |
 | Case-study text | `src/data/case-studies.ts` |
@@ -101,18 +102,18 @@ tests/
 
 ## Quality checks
 
-Measured on 2026-12-14 on the local production build (`vite preview`), not on the published site.
+Measured on 2026-12-15 on the local production build (`vite preview`), not on the published site.
 
 | Check | Result |
 |---|---|
-| Unit and component tests (Vitest) | 83 passed, 13 files |
+| Unit and component tests (Vitest) | 91 passed, 14 files |
 | End-to-end (Playwright, Chrome 158) | 60 passed; 83 skipped by design (desktop-only, touch-only and one-desktop-one-phone routing tests) across 11 device profiles |
 | Layout | No horizontal overflow, headline lines within 1px of their container, hairlines on whole device pixels, header targets ≥ 44px, no header label broken across lines (both languages), on every profile |
-| Lighthouse 13.8 mobile, median of 3 | Home: Performance 91, Accessibility 100, Best Practices 100, SEO 100. Case study: 99 / 100 / 100 / 100 |
+| Lighthouse 13.8 mobile, median of 3 | Home: Performance 95, Accessibility 100, Best Practices 100, SEO 100. Case study: 100 / 100 / 100 / 100 |
 | Lighthouse 13.8 desktop, median of 3 | Home and case study: 100 / 100 / 100 / 100 |
-| Bundle | JS 338 kB (107 kB gzip), CSS 52 kB (13 kB gzip) |
+| Bundle | JS 346 kB (110 kB gzip), CSS 54 kB (13 kB gzip) |
 
-Mobile performance on the home page varied between 89 and 98 across runs on this shared two-core machine. Measurements on the published site belong to checkpoint 8; checks on physical phones need the owner's devices.
+Results vary a few points between runs on this shared two-core machine. Measurements on the published site belong to checkpoint 8; checks on physical phones need the owner's devices.
 
 ## Deployment
 

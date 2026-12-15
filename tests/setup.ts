@@ -43,6 +43,9 @@ if (!document.fonts) {
 
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
 
+// No canvas in jsdom: the backdrop sees "no 2D context" and draws nothing (instead of jsdom's warning).
+HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext
+
 beforeEach(() => {
   localStorage.clear()
   document.documentElement.removeAttribute('data-theme')

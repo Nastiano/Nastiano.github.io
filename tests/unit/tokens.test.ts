@@ -10,8 +10,17 @@ function block(selector: RegExp): Record<string, string> {
   const body = selector.exec(css)?.[1]
   if (!body) throw new Error(`Token block not found: ${selector}`)
   const tokens: Record<string, string> = {}
-  for (const match of body.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})\s*;/gi)) tokens[match[1]] = match[2]
+  for (const match of body.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6}|[\d.]+)\s*;/gi)) tokens[match[1]] = match[2]
   return tokens
+}
+
+/** Source-over compositing of `hex` at `alpha` on `base`, in sRGB like the browser. */
+function over(base: string, hex: string, alpha: number): string {
+  const channel = (colour: string, at: number) => Number.parseInt(colour.slice(at, at + 2), 16)
+  return `#${[1, 3, 5]
+    .map((at) => Math.round(channel(base, at) * (1 - alpha) + channel(hex, at) * alpha))
+    .map((value) => value.toString(16).padStart(2, '0'))
+    .join('')}`
 }
 
 const themes = {
@@ -44,6 +53,18 @@ describe.each(Object.entries(themes))('%s theme tokens', (_, tokens) => {
 
   it('gives form-control borders at least 3:1 against the page', () => {
     expect(contrastRatio(tokens['--control'], tokens['--paper'])).toBeGreaterThanOrEqual(3)
+  })
+
+  it('keeps body text at AA under the coloured light at its strongest', () => {
+    // The light layer's group opacity caps any tint at --light-strength (see Backdrop.module.css).
+    const strength = Number(tokens['--light-strength'])
+    expect(strength).toBeGreaterThan(0)
+    for (const light of ['--light-1', '--light-2', '--light-3', '--light-4', '--signal']) {
+      const tinted = over(tokens['--paper'], tokens[light], strength)
+      for (const text of ['--ink', '--graphite']) {
+        expect(contrastRatio(tokens[text], tinted), `${text} under ${light}`).toBeGreaterThanOrEqual(4.5)
+      }
+    }
   })
 })
 

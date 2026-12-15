@@ -118,12 +118,22 @@ test('filtering keeps complete rows and announces the result', async ({ page }, 
   test.skip((page.viewportSize()?.width ?? 0) < 1024, 'desktop grid only')
   const errors: string[] = []
   await openHome(page, errors)
-  // The backdrop's inspector glow follows the mouse.
-  const spot = page.getByTestId('backdrop-spot')
-  await expect(spot).toHaveAttribute('data-visible', 'false')
+  // The backdrop draws a still frame after load, starts moving on the first pointer movement,
+  // then follows the mouse.
+  const backdrop = page.getByTestId('backdrop')
+  await expect(backdrop.locator('canvas')).toHaveAttribute('data-ready', 'true', { timeout: 5000 })
+  await expect(backdrop).toHaveAttribute('data-running', 'false')
   await page.mouse.move(300, 300)
   await page.mouse.move(420, 360, { steps: 4 })
-  await expect(spot).toHaveAttribute('data-visible', 'true')
+  await expect(backdrop).toHaveAttribute('data-running', 'true')
+  await expect(backdrop).toHaveAttribute('data-pointer', 'mouse')
+  const drawn = await backdrop.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
+    const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height)
+    let inked = 0
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) inked++
+    return inked
+  })
+  expect(drawn, 'contour pixels drawn').toBeGreaterThan(1000)
 
   await page.getByRole('button', { name: /^Backend/ }).click()
   await expect(page.getByRole('article')).toHaveCount(3)

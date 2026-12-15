@@ -234,3 +234,19 @@ Problems the checks caught and the fixes applied:
 5. Visual review: "DESARROLLAR" overflowed into the next Process column in Spanish → step names scale with their column (`min(text-xl, 13.5cqi)`); step names misaligned when one description wrapped → steps pack to the top; double section gaps → one gap between sections; the not-found code used signal blue and the code font, against the colour and type rules → graphite, Archivo.
 6. The Content Security Policy blocked the smallest font subsets, which Vite inlines as `data:` URLs (caught by the console-error check) → `font-src 'self' data:`.
 7. Walkthrough review: "Sobre mí" broke onto two lines in the Spanish header between 1024 and about 1300px (present since CP1, missed because no check looked for wrapping) → navigation labels never wrap, and a new end-to-end check fails on any header label that breaks across lines.
+
+## 14. Background, second pass (owner request, 2026-12-15)
+
+The owner asked again for a prettier background. Three options are built on the real page; `site.backdrop` selects one and the owner chooses at the CP2 review.
+
+1. **Contours** (`contours`): topographic contour lines of a slowly changing terrain, traced with marching squares on a canvas. A hill rises under the mouse (lines there turn signal blue, in three fading bands); a tap sends a ripple ring; the terrain scrolls at 0.3× the page (parallax). Every fifth line is heavier, as on survey maps.
+2. **Coloured light** (`light`): four soft lights (blue, violet, sky, peach) drifting on 38–52 s paths under the dot grid, and one that follows the pointer.
+3. **Contours + light** (`contours-light`, default and recommended).
+
+Rules kept: decorative only (`aria-hidden`), hidden in forced colours and print; reduced motion gets one still drawing and no lights moving; the first frame is drawn when the browser is idle after load and movement starts on the first scroll, pointer or key (or after 6 s), so loading never competes with it; ~30 fps, paused with the tab; phones draw the faint lines at 1× and any device that draws slowly drops to 1×, coarser cells and 20 fps.
+
+Contrast: the lights' opacity is applied to the group, so overlapping lights can never tint the paper beyond `--light-strength` (0.16 light, 0.28 dark). `--graphite` moved from #66655f to #5c5b55 (light) and from #a3a29b to #b0afa8 (dark) so secondary text keeps 4.5:1 under the strongest tint; a unit test checks ink and graphite under every light colour. The hero's measurement readout got a paper chip like the other labels.
+
+The colours of the light are ambient and never used for interface states; signal blue still means selected, focused or inspected (the contour highlight follows the pointer, the "inspected" spot).
+
+Measured (local build, Lighthouse 13.8, median of 3, mobile): home 95, case study 100; accessibility, best practices and SEO 100. A first version that animated from load measured home 72 on mobile (frames of ~100 ms under 4× CPU slowdown); solid-colour highlight bands, 1× canvas on phones and starting on engagement fixed it.

@@ -10,7 +10,7 @@
   --paper: #f5f4f0;
   --surface: #ecebe6;
   --ink: #111111;
-  --graphite: #66655f;
+  --graphite: #5c5b55;
   --rule: #d9d8d2;
   --control: #8a8983;
   --signal: #3155ff;
@@ -20,13 +20,18 @@
   --block: color-mix(in srgb, var(--ink) 15%, transparent);
   --grid-tint: color-mix(in srgb, var(--signal) 7%, transparent);
 
-  /* Backdrop: engineering-paper dot grid, paper grain and the pointer's inspector glow */
+  /* Backdrop: contour lines, coloured light, dot grid (light-only style) and paper grain */
   --dot-step: 24px;
   --dot-r: 0.9px;
   --dot: color-mix(in srgb, var(--ink) 16%, transparent);
-  --dot-r-active: 1.7px;
-  --dot-active: color-mix(in srgb, var(--signal) 80%, transparent);
-  --spot-r: 240px;
+  --contour-alpha: 0.1;
+  --contour-index-alpha: 0.17;
+  --contour-highlight-alpha: 0.85;
+  --light-1: #3155ff;
+  --light-2: #7a5cff;
+  --light-3: #18b4ff;
+  --light-4: #ff8a5c;
+  --light-strength: 0.16;
   --grain-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200.6%200'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23n%29'/%3E%3C/svg%3E");
   --grain-opacity: 0.055;
 
@@ -113,7 +118,7 @@
   --paper: #101010;
   --surface: #1b1b1b;
   --ink: #f5f4f0;
-  --graphite: #a3a29b;
+  --graphite: #b0afa8;
   --rule: #2e2e2b;
   --control: #6e6d68;
   --signal: #7a8cff;
@@ -121,6 +126,14 @@
   --error: #ff8a80;
 
   --dot: color-mix(in srgb, var(--ink) 14%, transparent);
+  --contour-alpha: 0.1;
+  --contour-index-alpha: 0.18;
+  --contour-highlight-alpha: 0.95;
+  --light-1: #3d5bff;
+  --light-2: #8f6bff;
+  --light-3: #1aa3ff;
+  --light-4: #ff7a59;
+  --light-strength: 0.28;
   --grain-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200.6%200'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23n%29'/%3E%3C/svg%3E");
   --grain-opacity: 0.045;
 }
