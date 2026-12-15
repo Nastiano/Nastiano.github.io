@@ -94,6 +94,39 @@ IGNACIO HORMAZABAL  (fitted footer)
 
 Mobile 375: header = wordmark + menu; hero breaks one word per line (4 fitted lines); one column of projects at 4:3.
 
+Home, after the work grid (CP2):
+```
+A LITTLE ABOUT ME.
+story (7 col)                                   Education (4 col, surface panel)
+                                                Degree · Status: Graduated · Institution: To be added · Year: To be added
+What I work on: 6 items, 3 columns, ruled
+TOOLKIT                                         intro (no skill bars or percentages)
+Frontend | Backend | Databases | Design | Tools  (5 ruled lists)
+DEVELOPMENT PROCESS
+──────────────── track fills with scroll ────────────────
+01 DISCOVER  02 DEFINE  03 DESIGN  04 DEVELOP  05 TEST  06 ITERATE
+┌ Beyond software (surface panel, smaller type) ───────────────┐
+│ 3D asset explorations: tools + 4 dashed placeholder slots    │
+│ Current interests and self-directed learning: 4 topics       │
+└──────────────────────────────────────────────────────────────┘
+LET'S BUILD / SOMETHING USEFUL.  channels (email, GitHub, LinkedIn)  + Send a message form
+```
+
+Case study `/work/<project>/`:
+```
+← All work
+TASKFLOW                                         ← fitted, one line
+Project 01 | Technologies | Category | Status    (ruled row)
+[ wireframe cover, 21:9 ]
+Brief        BRIEF: overview (lead), problem, objective, target users
+Product      PRODUCT: features, numbered user flow, then dashed "Documented when this project is built." rows
+Engineering  ENGINEERING: planned stack (frontend / backend / data), pending rows
+Quality      QUALITY: deployment status (5 rows: Not yet / Not applicable / Planned), pending rows
+Links        LINKS: planned demo and repository addresses, "Available when the project is published."
+(sticky index on desktop)
+← Previous project  NAME                                   NAME  Next project →
+```
+
 Alignment: flush-left, ragged-right text; display lines are justified by the width axis, never by letter-spacing.
 
 ## 6. Principles
@@ -140,7 +173,7 @@ QA matrix (Playwright emulation, viewport @ DPR): Galaxy S9+ 320×658 @4.5 · Ga
 - `es.ts` is typed against `en.ts`: a missing or extra key fails the type check, and a unit test compares the key trees.
 - Selection persists in `localStorage`; first visit follows the browser language; switching re-renders without reloading and updates `<html lang>`, title and description.
 - Copy is written per language, not translated word-for-word (e.g. "Designing interfaces. Engineering solutions." → "Diseño interfaces. Desarrollo soluciones.").
-- Routes per language (`/es/…`) with `hreflang` are decided at CP2.
+- Since CP2 the language lives in the URL: English at `/…`, Spanish at `/es/…`, with `hreflang` alternates on every page. Switching language navigates to the same page in the other language without reloading. A saved choice, or a Spanish browser on a first visit, is applied by the inline head script before the first paint, so no one sees the wrong language flash.
 
 ## 10. Open decision for the owner
 
@@ -170,3 +203,33 @@ Problems the checks caught and the fixes applied:
 6. Visual review: empty band in the desktop hero → the ticker now shows in the first screen; mobile CTAs moved before the facts (DOM order, not CSS `order`); the ticker's pause control no longer covers the words; portrait tablets use the four-line headline.
 
 Not measured yet: Lighthouse scores and real-device performance (scheduled for CP2 and CP6).
+
+## 12. CP2: pages, routing and metadata
+
+- **Real URLs, prerendered.** A small History-API router (`/`, `/work/<project>/`, `/brand/`, each also under `/es/`). At build time a server bundle renders all 24 pages to static `index.html` files, plus `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`. GitHub Pages then serves every address as a real file (status 200, its own title and description) and the browser hydrates it. Unknown addresses get `404.html`, which renders the not-found page in the right language with `noindex`.
+- **Per-page head.** Title, description, canonical, `hreflang` (en, es, x-default), Open Graph and Twitter tags with a rendered 1200×630 image per language (`scripts/og-images.mjs`, same fitted-headline treatment as the hero), and a JSON-LD `Person` on the home page with provided facts only.
+- **Navigation behaviour.** In-app links never reload. A new page starts at its top (or its `#target`) instantly; jumps within a page follow the CSS `scroll-behavior` (smooth unless reduced motion is requested). After a page change focus moves to the main content or the target section, so screen readers start in the right place. Back and forward render synchronously so the browser restores scroll on the right page.
+- **Case-study template.** Five groups (Brief, Product, Engineering, Quality, Links) with a sticky index on desktop. Only content from the brief is filled in; every section that needs the built project says so. Deployment status is a table of honest values (Not yet / Not applicable / Planned), never "Live" until verified.
+- **Contact form.** Hands a validated message to the visitor's email app (`mailto:`), so the site stores nothing and needs no server. Errors are written per field, linked with `aria-describedby`, and focus moves to the first invalid field. While the site has no email address the form is shown disabled with the reason, instead of pretending to send.
+- **Content Security Policy** in a `<meta>` tag (Pages cannot set headers): own files only, the inline head script by hash, no plugins, no form submissions.
+- **Restraint kept.** The only new motion is the Process track, driven by scroll position (no timers), plus the existing reveal on the case title. Beyond software sits in a quieter surface panel with smaller type, so 3D and security read as secondary.
+
+## 13. Measured in CP2
+
+Executed on the local production build (`vite preview`) on 2026-12-14. Not measured on the published site yet (checkpoint 8).
+
+| Check | Result |
+|---|---|
+| Vitest unit and component tests | 83 passed (13 files): routes, metadata, sitemap, llms.txt, form validation and mailto encoding, routing in the app, contact form behaviour, copy parity, contrast |
+| Playwright, 11 device profiles | 49 passed, 83 skipped by design. New: case-study layout on every profile (Spanish, longest copy), static HTML and metadata for each page type, hydration without console errors, card → case study without reload, back button, header links from a case study, 404, saved-language and Spanish-browser redirects, disabled form |
+| Lighthouse 13.8, mobile, median of 3 | Home 91 / 100 / 100 / 100 (performance runs 89–96); case study 99 / 100 / 100 / 100 |
+| Lighthouse 13.8, desktop, median of 3 | 100 / 100 / 100 / 100 on both pages |
+
+Problems the checks caught and the fixes applied:
+
+1. Lighthouse found no `<title>`: the head updater set the title and then removed the element along with the other managed tags → it now swaps the tags as one set. Accessibility and SEO went from 96 and 92 to 100.
+2. Case-study layout shift 0.086: the fitted title grew after measuring and pushed the page down → lines start from a size estimated from the container width (`cqi`) and the longest line, so the fit only adjusts by a few pixels (0.005).
+3. Mobile Total Blocking Time: all ten wireframe covers were drawn at load → covers are drawn when they come within 400px of the viewport. Home performance median 90 → 95 in that batch.
+4. Opening a case study from far down the home page left the new page scrolled (smooth scroll was still running) → page changes jump instantly.
+5. Visual review: "DESARROLLAR" overflowed into the next Process column in Spanish → step names scale with their column (`min(text-xl, 13.5cqi)`); step names misaligned when one description wrapped → steps pack to the top; double section gaps → one gap between sections; the not-found code used signal blue and the code font, against the colour and type rules → graphite, Archivo.
+6. The Content Security Policy blocked the smallest font subsets, which Vite inlines as `data:` URLs (caught by the console-error check) → `font-src 'self' data:`.
