@@ -19,7 +19,7 @@ type CaseStudies = Record<Lang, Record<ProjectSlug, CaseStudyCopy>>
 export const caseStudies: CaseStudies = {
   en: {
     taskflow: {
-      overview: 'A lightweight Kanban board for small teams: tasks move between columns by drag and drop, with priorities, labels and due dates, backed by a Spring Boot REST API.',
+      overview: 'A lightweight Kanban board for small teams: tasks move between columns by drag and drop, with priorities, labels and due dates, backed by Supabase: PostgreSQL with Row Level Security, so each visitor works in a private demo board.',
       problem: 'Small teams often track work in chats or spreadsheets, where status, owners and deadlines get lost.',
       objective: 'Demonstrate CRUD operations, relational data modelling and application logic in a complete full-stack product.',
       users: 'Small teams and individuals organising project work.',
@@ -37,7 +37,7 @@ export const caseStudies: CaseStudies = {
     leadspace: {
       overview: 'A lightweight CRM: contacts and companies, leads and opportunities moving through pipeline stages on a board, with notes and follow-up dates.',
       problem: 'Sales follow-ups slip when contacts, deals and next steps live in separate tools.',
-      objective: 'Demonstrate business logic and relational modelling with Spring Boot and PostgreSQL.',
+      objective: 'Demonstrate business logic and relational modelling in PostgreSQL, with pipeline rules enforced by the database.',
       users: 'Freelancers and small sales teams.',
       features: ['Contacts and companies', 'Leads and opportunities', 'Pipeline stages on a Kanban board', 'Notes', 'Follow-up dates', 'Search and filters', 'Dashboard metrics'],
       flow: ['Add a company and its contacts', 'Open an opportunity', 'Move it through the pipeline stages', 'Log notes and set the next follow-up', 'Read the pipeline metrics'],
@@ -69,7 +69,7 @@ export const caseStudies: CaseStudies = {
     objects: {
       overview: 'An editorial online storefront: catalogue, product detail, cart and wishlist, ending in a clearly labelled simulated checkout. No real payment is processed.',
       problem: 'Online shops often bury products under clutter; a calm editorial layout lets the product lead.',
-      objective: 'Build a complete shopping flow with Spring Boot and PostgreSQL behind a premium editorial interface.',
+      objective: 'Build a complete shopping flow on Supabase and PostgreSQL, with prices always computed on the server, behind an editorial interface.',
       users: 'Visitors browsing a small demo catalogue of design objects.',
       features: ['Product catalogue and detail', 'Search, filters, sorting and categories', 'Shopping cart with quantity controls', 'Wishlist', 'Simulated checkout, clearly labelled', 'Order summary and confirmation page'],
       flow: ['Browse or search the catalogue', 'Open a product', 'Add it to the cart or the wishlist', 'Adjust quantities', 'Finish the simulated checkout and see the confirmation'],
@@ -83,11 +83,11 @@ export const caseStudies: CaseStudies = {
       flow: ['A customer opens a ticket', 'An agent takes and assigns it', 'Both sides comment', 'The agent resolves it', 'The dashboard shows open and resolved work'],
     },
     endpoint: {
-      overview: 'A small REST client: build a request with method, URL, headers and body, send it, and read the status, body, headers and timing. A Spring Boot sample API comes with it.',
+      overview: 'A small REST client: build a request with method, URL, headers and body, send it, and read the status, body, headers and timing. A sample API comes with it, written once and runnable both in the browser and as a Supabase Edge Function.',
       problem: 'Learning and testing APIs needs a light tool and a predictable API to practise on.',
       objective: 'Demonstrate HTTP fundamentals: methods, status codes, validation, error responses and API documentation.',
       users: 'Developers learning or testing REST APIs.',
-      features: ['GET, POST, PUT, PATCH and DELETE', 'URL, headers and request body', 'Response status, body, headers and time', 'Error handling', 'Request history', 'Spring Boot sample API with validation and documented errors', 'Requests limited to the demo API by default'],
+      features: ['GET, POST, PUT, PATCH and DELETE', 'URL, headers and request body', 'Response status, body, headers and time', 'Error handling', 'Request history', 'Sample API with validation and documented errors', 'Requests limited to the demo API by default'],
       flow: ['Pick a method and an endpoint', 'Add headers and a body', 'Send the request', 'Read the status, headers, body and timing', 'Repeat it from the history'],
     },
     pulse: {
@@ -101,7 +101,7 @@ export const caseStudies: CaseStudies = {
   },
   es: {
     taskflow: {
-      overview: 'Un tablero Kanban liviano para equipos pequeños: las tareas pasan entre columnas arrastrando y soltando, con prioridad, etiquetas y fechas límite, sobre una API REST en Spring Boot.',
+      overview: 'Un tablero Kanban liviano para equipos pequeños: las tareas pasan entre columnas arrastrando y soltando, con prioridad, etiquetas y fechas límite, sobre Supabase: PostgreSQL con Row Level Security, para que cada visitante trabaje en un tablero de demostración privado.',
       problem: 'Muchos equipos pequeños siguen su trabajo en chats o planillas, donde se pierden el estado, los responsables y los plazos.',
       objective: 'Demostrar operaciones CRUD, modelado relacional y lógica de aplicación en un producto full-stack completo.',
       users: 'Equipos pequeños y personas que organizan trabajo por proyectos.',
@@ -119,7 +119,7 @@ export const caseStudies: CaseStudies = {
     leadspace: {
       overview: 'Un CRM liviano: contactos y empresas, leads y oportunidades que avanzan por las etapas de un pipeline en un tablero, con notas y fechas de seguimiento.',
       problem: 'Los seguimientos de ventas se pierden cuando contactos, negocios y próximos pasos viven en herramientas separadas.',
-      objective: 'Demostrar lógica de negocio y modelado relacional con Spring Boot y PostgreSQL.',
+      objective: 'Demostrar lógica de negocio y modelado relacional en PostgreSQL, con las reglas del embudo aplicadas por la base de datos.',
       users: 'Freelancers y equipos de ventas pequeños.',
       features: ['Contactos y empresas', 'Leads y oportunidades', 'Etapas del pipeline en un tablero Kanban', 'Notas', 'Fechas de seguimiento', 'Búsqueda y filtros', 'Métricas en un panel'],
       flow: ['Agregar una empresa y sus contactos', 'Abrir una oportunidad', 'Moverla por las etapas del pipeline', 'Registrar notas y fijar el próximo seguimiento', 'Leer las métricas del pipeline'],
@@ -151,7 +151,7 @@ export const caseStudies: CaseStudies = {
     objects: {
       overview: 'Una tienda online editorial: catálogo, detalle de producto, carrito y lista de deseos, que termina en un checkout simulado y claramente rotulado. No se procesa ningún pago real.',
       problem: 'Muchas tiendas online esconden los productos entre ruido visual; un diseño editorial tranquilo deja que el producto lidere.',
-      objective: 'Construir un flujo de compra completo con Spring Boot y PostgreSQL detrás de una interfaz editorial cuidada.',
+      objective: 'Construir un flujo de compra completo sobre Supabase y PostgreSQL, con los precios calculados siempre en el servidor, detrás de una interfaz editorial.',
       users: 'Visitantes que recorren un pequeño catálogo de demostración de objetos de diseño.',
       features: ['Catálogo y detalle de producto', 'Búsqueda, filtros, orden y categorías', 'Carrito con control de cantidades', 'Lista de deseos', 'Checkout simulado, claramente rotulado', 'Resumen del pedido y página de confirmación'],
       flow: ['Recorrer o buscar en el catálogo', 'Abrir un producto', 'Agregarlo al carrito o a la lista de deseos', 'Ajustar cantidades', 'Terminar el checkout simulado y ver la confirmación'],
@@ -165,11 +165,11 @@ export const caseStudies: CaseStudies = {
       flow: ['Un cliente abre un ticket', 'Un agente lo toma y lo asigna', 'Ambas partes comentan', 'El agente lo resuelve', 'El panel muestra el trabajo abierto y resuelto'],
     },
     endpoint: {
-      overview: 'Un cliente REST pequeño: armas una petición con método, URL, cabeceras y cuerpo, la envías y lees el estado, el cuerpo, las cabeceras y el tiempo. Incluye una API de ejemplo en Spring Boot.',
+      overview: 'Un cliente REST pequeño: armas una petición con método, URL, cabeceras y cuerpo, la envías y lees el estado, el cuerpo, las cabeceras y el tiempo. Incluye una API de ejemplo, escrita una sola vez y ejecutable tanto en el navegador como en una Edge Function de Supabase.',
       problem: 'Para aprender y probar APIs hace falta una herramienta liviana y una API predecible con la que practicar.',
       objective: 'Demostrar fundamentos de HTTP: métodos, códigos de estado, validación, respuestas de error y documentación de la API.',
       users: 'Desarrolladores que aprenden o prueban APIs REST.',
-      features: ['GET, POST, PUT, PATCH y DELETE', 'URL, cabeceras y cuerpo de la petición', 'Estado, cuerpo, cabeceras y tiempo de respuesta', 'Manejo de errores', 'Historial de peticiones', 'API de ejemplo en Spring Boot con validación y errores documentados', 'Peticiones limitadas a la API de demostración por defecto'],
+      features: ['GET, POST, PUT, PATCH y DELETE', 'URL, cabeceras y cuerpo de la petición', 'Estado, cuerpo, cabeceras y tiempo de respuesta', 'Manejo de errores', 'Historial de peticiones', 'API de ejemplo con validación y errores documentados', 'Peticiones limitadas a la API de demostración por defecto'],
       flow: ['Elegir un método y un endpoint', 'Agregar cabeceras y un cuerpo', 'Enviar la petición', 'Leer el estado, las cabeceras, el cuerpo y el tiempo', 'Repetirla desde el historial'],
     },
     pulse: {
