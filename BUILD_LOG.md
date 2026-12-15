@@ -8,7 +8,7 @@ Persistent progress record. Each entry states what was done, how it was verified
 
 | Field | Value |
 |---|---|
-| Current stage | Ecosystem audit, Phase 8 (final report) |
+| Current stage | Ecosystem audit complete (Phases 1–8) |
 | State | All 11 repositories published; GitHub reports successful Pages deployments for the latest commits; live pages not opened from this environment |
 | Workspace | Cloud build workspace; this file is the repository copy |
 
@@ -22,7 +22,7 @@ Persistent progress record. Each entry states what was done, how it was verified
 - [x] Audit Phase 5: animations (`ANIMATION_AUDIT.md`), approved
 - [x] Audit Phase 6: QA (`QA_REPORT.md`), approved
 - [x] Audit Phase 7: publication
-- [ ] Audit Phase 8: final report
+- [x] Audit Phase 8: final report (`FINAL_REPORT.md`)
 
 ---
 
