@@ -3,7 +3,10 @@ import { Footer } from '../components/Footer/Footer.tsx'
 import { Header } from '../components/Header/Header.tsx'
 import { Hero } from '../components/Hero/Hero.tsx'
 import { Marquee } from '../components/Marquee/Marquee.tsx'
-import { Stub } from '../components/Stub/Stub.tsx'
+import { About } from '../components/Sections/About.tsx'
+import { Beyond } from '../components/Sections/Beyond.tsx'
+import { Process } from '../components/Sections/Process.tsx'
+import { Toolkit } from '../components/Sections/Toolkit.tsx'
 import { ProjectGrid } from '../components/Work/ProjectGrid.tsx'
 import { useI18n } from '../i18n/context.ts'
 
@@ -19,8 +22,10 @@ export function Home() {
         <Hero />
         <Marquee />
         <ProjectGrid />
-        <Stub id="about" title={m.stubs.about} />
-        <Stub id="toolkit" title={m.stubs.toolkit} />
+        <About />
+        <Toolkit />
+        <Process />
+        <Beyond />
         <Contact />
       </main>
       <Footer />

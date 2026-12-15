@@ -4,6 +4,7 @@ import { useI18n } from '../../i18n/context.ts'
 import { cx } from '../../lib/hooks.ts'
 import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import { FitLines } from '../FitLines/FitLines.tsx'
+import { ContactForm } from './ContactForm.tsx'
 import styles from './Contact.module.css'
 
 export function ExternalIcon() {
@@ -77,6 +78,7 @@ export function Contact() {
             </div>
           ))}
         </dl>
+        <ContactForm to={email} />
       </div>
       <SpecOverlay target={sectionRef} name="<Contact />" inside />
     </section>

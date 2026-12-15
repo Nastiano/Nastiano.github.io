@@ -1,20 +1,22 @@
 import { useRef, type CSSProperties } from 'react'
-import type { Project } from '../../data/projects.ts'
+import type { ProjectEntry } from '../../data/projects.ts'
 import { useI18n } from '../../i18n/context.ts'
+import { Link } from '../../router/Link.tsx'
+import { pathFor } from '../../router/routes.ts'
 import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import { Wireframe } from '../Wireframe/Wireframe.tsx'
 import { RATIOS } from './layout.ts'
 import styles from './Work.module.css'
 
 interface ProjectCardProps {
-  project: Project
+  project: ProjectEntry
   spanDesktop: number
   spanTablet: number
 }
 
 export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardProps) {
-  const { m } = useI18n()
-  const copy = m.work.projects[project.slug as keyof typeof m.work.projects]
+  const { m, lang } = useI18n()
+  const copy = m.work.projects[project.slug]
   const cardRef = useRef<HTMLElement>(null)
   const titleId = `project-${project.slug}`
 
@@ -42,7 +44,9 @@ export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardPro
         <div className={styles.body}>
           <h3 id={titleId} className={styles.name}>
             <span className={styles.number}>{project.number}</span>
-            {project.name}
+            <Link to={pathFor(lang, { name: 'work', slug: project.slug })} className={styles.cardLink}>
+              {project.name}
+            </Link>
           </h3>
           <p className={styles.category}>{copy.category}</p>
           <p className={styles.summary}>{copy.summary}</p>
@@ -55,6 +59,9 @@ export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardPro
             <span className={styles.statusMark} aria-hidden="true" />
             <span>{m.work.status[project.status]}</span>
             <span className={styles.pending}>{m.work.pendingLinks}</span>
+          </p>
+          <p className={styles.read} aria-hidden="true">
+            <span>{m.work.readCase}</span>
           </p>
         </div>
         <SpecOverlay

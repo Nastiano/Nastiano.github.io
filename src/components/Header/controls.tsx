@@ -1,8 +1,8 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useSyncExternalStore } from 'react'
 import { site } from '../../config/site.ts'
 import { useI18n } from '../../i18n/context.ts'
 import { LANGS } from '../../i18n/index.ts'
-import { cx } from '../../lib/hooks.ts'
+import { cx, useMounted } from '../../lib/hooks.ts'
 import { formatClock, msToNextMinute, utcOffsetLabel } from '../../lib/time.ts'
 import { useSpec } from '../../spec/context.ts'
 import { useTheme } from '../../theme/context.ts'
@@ -41,13 +41,11 @@ export function LanguageSelector({ className }: { className?: string }) {
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggle } = useTheme()
   const { m } = useI18n()
+  const mounted = useMounted()
+  // The theme is only known in the browser; the prerendered label stays neutral.
+  const label = !mounted ? m.a11y.theme : theme === 'dark' ? m.a11y.themeToLight : m.a11y.themeToDark
   return (
-    <button
-      type="button"
-      className={cx(styles.iconButton, className)}
-      onClick={toggle}
-      aria-label={theme === 'dark' ? m.a11y.themeToLight : m.a11y.themeToDark}
-    >
+    <button type="button" className={cx(styles.iconButton, className)} onClick={toggle} aria-label={label}>
       <svg className={styles.themeIcon} data-theme-icon={theme} viewBox="0 0 20 20" aria-hidden="true" focusable="false">
         <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
         <path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" />
@@ -74,32 +72,41 @@ export function InspectToggle({ className, showLabel = true }: { className?: str
   )
 }
 
-function useMinuteClock(): Date {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    let interval = 0
-    const timeout = window.setTimeout(() => {
-      setNow(new Date())
-      interval = window.setInterval(() => setNow(new Date()), 60_000)
-    }, msToNextMinute(Date.now()))
-    return () => {
-      window.clearTimeout(timeout)
-      window.clearInterval(interval)
-    }
-  }, [])
-  return now
+function subscribeMinute(callback: () => void): () => void {
+  let interval = 0
+  const timeout = window.setTimeout(() => {
+    callback()
+    interval = window.setInterval(callback, 60_000)
+  }, msToNextMinute(Date.now()))
+  return () => {
+    window.clearTimeout(timeout)
+    window.clearInterval(interval)
+  }
+}
+
+const currentMinute = () => Math.floor(Date.now() / 60_000)
+
+/** The current minute in the browser; null while prerendering and hydrating (no clock on the server). */
+function useMinuteClock(): Date | null {
+  const minute = useSyncExternalStore(subscribeMinute, currentMinute, () => -1)
+  return minute < 0 ? null : new Date(minute * 60_000)
 }
 
 export function LocalTime({ className }: { className?: string }) {
   const { m } = useI18n()
   const now = useMinuteClock()
-  const time = formatClock(now, site.timeZone, m.locale)
   return (
     <span className={cx(styles.time, className)}>
       <span className="sr-only">{m.a11y.localTime}:</span>
       <span aria-hidden="true">{site.country}</span>
-      <time dateTime={now.toISOString()}>{time}</time>
-      <span className={styles.offset}>{utcOffsetLabel(now, site.timeZone)}</span>
+      {now ? (
+        <>
+          <time dateTime={now.toISOString()}>{formatClock(now, site.timeZone, m.locale)}</time>
+          <span className={styles.offset}>{utcOffsetLabel(now, site.timeZone)}</span>
+        </>
+      ) : (
+        <span aria-hidden="true">--:--</span>
+      )}
     </span>
   )
 }

@@ -47,7 +47,8 @@ beforeEach(() => {
   localStorage.clear()
   document.documentElement.removeAttribute('data-theme')
   document.documentElement.lang = 'en'
-  window.location.hash = ''
+  // Every test starts on the English home page.
+  window.history.replaceState(null, '', '/')
 })
 
 afterEach(() => {

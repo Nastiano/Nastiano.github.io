@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useI18n } from '../../i18n/context.ts'
+import { Link } from '../../router/Link.tsx'
 import { Wordmark } from '../Wordmark/Wordmark.tsx'
 import { Availability, InspectToggle, LanguageSelector, LocalTime, ThemeToggle } from './controls.tsx'
 import { useNavLinks } from './navLinks.ts'
@@ -60,9 +61,9 @@ export function MobileMenu() {
           <ul>
             {links.map((link, index) => (
               <li key={link.href} style={{ '--i': index } as CSSProperties}>
-                <a href={link.href} className="display" onClick={close}>
+                <Link to={link.href} className="display" onClick={close}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

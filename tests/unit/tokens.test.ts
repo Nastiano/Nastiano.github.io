@@ -21,7 +21,7 @@ const themes = {
 
 describe.each(Object.entries(themes))('%s theme tokens', (_, tokens) => {
   it('defines every colour token', () => {
-    for (const name of ['--paper', '--surface', '--ink', '--graphite', '--rule', '--control', '--signal', '--on-signal']) {
+    for (const name of ['--paper', '--surface', '--ink', '--graphite', '--rule', '--control', '--signal', '--on-signal', '--error']) {
       expect(tokens[name], name).toMatch(/^#[0-9a-f]{6}$/i)
     }
   })
@@ -34,6 +34,8 @@ describe.each(Object.entries(themes))('%s theme tokens', (_, tokens) => {
       ['--graphite', '--surface'],
       ['--signal', '--paper'],
       ['--on-signal', '--signal'],
+      ['--error', '--paper'],
+      ['--error', '--surface'],
     ]
     for (const [fg, bg] of pairs) {
       expect(contrastRatio(tokens[fg], tokens[bg]), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5)

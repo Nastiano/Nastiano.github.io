@@ -59,3 +59,163 @@
   text-decoration: underline dashed var(--control) 1px;
   text-underline-offset: 0.3em;
 }
+
+/* Contact form */
+.form {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-9);
+  max-width: 52rem;
+}
+
+.formTitle {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.formNote {
+  max-width: 52ch;
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--control);
+  background: var(--surface);
+  color: var(--graphite);
+  font-size: var(--text-sm);
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset:disabled {
+  opacity: 0.55;
+}
+
+.fieldRow {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .fieldRow {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gutter);
+  }
+}
+
+.field {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--control);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  /* 16px minimum so iOS Safari does not zoom the page on focus. */
+  font-size: max(1rem, var(--text-base));
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 9rem;
+  line-height: 1.5;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-bottom-color: var(--ink);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-bottom: 2px solid var(--signal);
+  margin-bottom: -1px;
+}
+
+.field[data-invalid] input,
+.field[data-invalid] textarea {
+  border-bottom-color: var(--error);
+}
+
+.error {
+  color: var(--error);
+  font-size: var(--text-sm);
+}
+
+.count {
+  justify-self: end;
+  color: var(--graphite);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.count[data-short='false'] {
+  color: var(--ink);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: var(--space-6);
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.submit:hover {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.fieldset:disabled .submit {
+  cursor: not-allowed;
+  background: var(--control);
+  color: var(--paper);
+}
+
+.formStatus {
+  flex: 1 1 18rem;
+  font-size: var(--text-sm);
+  color: var(--graphite);
+}
+
+.formStatusError {
+  color: var(--error);
+}

@@ -5,6 +5,8 @@ import { useI18n } from '../i18n/context.ts'
 import { contrastRatio } from '../lib/contrast.ts'
 import { computeHairline } from '../lib/hairline.ts'
 import { cx, useDevicePixelRatio } from '../lib/hooks.ts'
+import { Link } from '../router/Link.tsx'
+import { pathFor } from '../router/routes.ts'
 import styles from './BrandBoard.module.css'
 
 const COLOR_TOKENS = ['--paper', '--surface', '--ink', '--graphite', '--rule', '--control', '--signal'] as const
@@ -94,7 +96,7 @@ function TypeRow({ token }: { token: string }) {
 }
 
 export function BrandBoard() {
-  const { m } = useI18n()
+  const { m, lang } = useI18n()
   const dpr = useDevicePixelRatio()
   const hairline = `${computeHairline(dpr)}px`
 
@@ -105,9 +107,9 @@ export function BrandBoard() {
       </a>
       <header className={styles.top}>
         <div className={cx('container', styles.topBar)}>
-          <a href="#top" className={cx('link', styles.back)}>
+          <Link to={pathFor(lang, { name: 'home' })} className={cx('link', styles.back)}>
             {m.brand.back}
-          </a>
+          </Link>
           <div className={styles.topControls}>
             <LanguageSelector />
             <InspectToggle />

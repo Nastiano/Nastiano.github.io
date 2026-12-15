@@ -3,11 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ignacio Hormazabal — Software developer</title>
+    <!--head:start-->
+    <title data-head>Ignacio Hormazabal — Software developer</title>
     <meta
+      data-head
       name="description"
       content="Computer Science graduate building digital products across frontend, backend and interface design."
     />
+    <!--head:end-->
     <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
@@ -22,8 +25,21 @@
             theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
           }
           root.dataset.theme = theme
-          var lang = localStorage.getItem('ih.lang')
-          if (lang === 'en' || lang === 'es') root.lang = lang
+
+          // Language lives in the URL (/ and /es/). Before anything paints, move visitors to the
+          // version they chose before, or to Spanish on a first visit from a Spanish browser.
+          if (root.dataset.route !== '404') {
+            var path = location.pathname
+            var isSpanish = path === '/es' || path.indexOf('/es/') === 0
+            var stored = localStorage.getItem('ih.lang')
+            var browser = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase()
+            var preferred = stored === 'en' || stored === 'es' ? stored : browser.indexOf('es') === 0 ? 'es' : 'en'
+            if (preferred === 'es' && !isSpanish) {
+              location.replace('/es' + path + location.search + location.hash)
+            } else if (stored === 'en' && isSpanish) {
+              location.replace((path.slice(3) || '/') + location.search + location.hash)
+            }
+          }
         } catch (error) {
           /* storage unavailable: keep defaults */
         }

@@ -118,3 +118,35 @@ test('mobile menu opens as a modal and closes with Escape', async ({ page }) => 
   await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused()
   expect(errors).toEqual([])
 })
+
+test('case study layout holds on this screen', async ({ page }, testInfo) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  // Spanish copy runs longest, so it is the harder case for narrow screens.
+  await page.goto('/es/work/objects/')
+  await page.waitForSelector('#case-title[data-phase="settled"]', { timeout: 15_000 })
+
+  const deviceWidth = page.viewportSize()?.width ?? 0
+  const layout = await page.evaluate((width) => {
+    const offenders = [...document.querySelectorAll<HTMLElement>('body *')]
+      .filter((element) => element.getBoundingClientRect().right > width + 0.5)
+      .slice(0, 5)
+      .map((element) => `${element.tagName.toLowerCase()}.${element.className}`)
+    const title = document.querySelector<HTMLElement>('#case-title')
+    const lines = title
+      ? [...title.querySelectorAll<HTMLElement>('[data-metrics]')].map(
+          (line) => line.getBoundingClientRect().width - title.getBoundingClientRect().width,
+        )
+      : []
+    return { scrollWidth: document.documentElement.scrollWidth, offenders, lines }
+  }, deviceWidth)
+  expect(layout.scrollWidth, `page wider than ${deviceWidth}px: ${layout.offenders.join(', ')}`).toBeLessThanOrEqual(deviceWidth)
+  expect(layout.lines.length).toBeGreaterThan(0)
+  for (const delta of layout.lines) expect(Math.abs(delta), `title line off by ${delta}px`).toBeLessThanOrEqual(1)
+
+  await page.screenshot({ path: `test-results/screens/${testInfo.project.name}-case.png`, fullPage: true })
+  expect(errors).toEqual([])
+})

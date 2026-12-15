@@ -1,5 +1,11 @@
 import { useEffect, useState, useSyncExternalStore, type RefObject } from 'react'
 
+const noopSubscribe = () => () => {}
+
+/** False during server rendering and hydration, true afterwards. */
+export const useMounted = (): boolean =>
+  useSyncExternalStore(noopSubscribe, () => true, () => false)
+
 function subscribeToQuery(query: string) {
   return (onChange: () => void) => {
     if (typeof window === 'undefined' || !window.matchMedia) return () => {}
@@ -47,23 +53,44 @@ export function useElementSize<T extends Element>(ref: RefObject<T | null>, enab
   return size
 }
 
-export function useDevicePixelRatio(): number {
-  const [dpr, setDpr] = useState(() => (typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1))
+/** Becomes true once the element comes within `margin` of the viewport, and stays true. */
+export function useNearViewport<T extends Element>(ref: RefObject<T | null>, margin = '400px'): boolean {
+  const [near, setNear] = useState(false)
   useEffect(() => {
-    let list: MediaQueryList | null = null
-    const watch = () => {
-      list?.removeEventListener('change', onChange)
-      list = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
-      list.addEventListener('change', onChange)
-    }
-    function onChange() {
-      setDpr(window.devicePixelRatio || 1)
-      watch()
-    }
-    watch()
-    return () => list?.removeEventListener('change', onChange)
-  }, [])
-  return dpr
+    const element = ref.current
+    if (!element || near) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect()
+          setNear(true)
+        }
+      },
+      { rootMargin: margin },
+    )
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [ref, margin, near])
+  return near
 }
+
+function subscribeDevicePixelRatio(callback: () => void): () => void {
+  let list: MediaQueryList | null = null
+  const watch = () => {
+    list?.removeEventListener('change', onChange)
+    list = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
+    list.addEventListener('change', onChange)
+  }
+  function onChange() {
+    watch()
+    callback()
+  }
+  watch()
+  return () => list?.removeEventListener('change', onChange)
+}
+
+/** Device-pixel ratio, updated when the window moves to another screen or the page is zoomed. 1 on the server. */
+export const useDevicePixelRatio = (): number =>
+  useSyncExternalStore(subscribeDevicePixelRatio, () => window.devicePixelRatio || 1, () => 1)
 
 export const cx = (...names: Array<string | false | null | undefined>): string => names.filter(Boolean).join(' ')

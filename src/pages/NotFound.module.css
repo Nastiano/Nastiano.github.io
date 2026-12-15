@@ -1,0 +1,37 @@
+.page {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-5);
+  min-height: 70svh;
+  padding-block: var(--space-9);
+}
+
+.code {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--graphite);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  font-stretch: var(--stretch-heading);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+}
+
+.body {
+  max-width: 44ch;
+  color: var(--graphite);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: var(--space-5);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}

@@ -17,6 +17,10 @@ html {
   }
 }
 
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }

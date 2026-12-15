@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n/context.ts'
 import { cx } from '../../lib/hooks.ts'
+import { Link } from '../../router/Link.tsx'
+import { pathFor } from '../../router/routes.ts'
 import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
 import { Wordmark } from '../Wordmark/Wordmark.tsx'
 import { Availability, InspectToggle, LanguageSelector, LocalTime, ThemeToggle } from './controls.tsx'
@@ -9,7 +11,7 @@ import { useNavLinks } from './navLinks.ts'
 import styles from './Header.module.css'
 
 export function Header() {
-  const { m } = useI18n()
+  const { m, lang } = useI18n()
   const links = useNavLinks()
   const ref = useRef<HTMLElement>(null)
   const [scrolled, setScrolled] = useState(false)
@@ -25,9 +27,9 @@ export function Header() {
     <header ref={ref} className={styles.header} data-scrolled={scrolled}>
       <div className={cx('container', styles.bar)}>
         <div className={styles.start}>
-          <a href="#top" className={styles.home} aria-label={m.a11y.home}>
+          <Link to={pathFor(lang, { name: 'home' })} className={styles.home} aria-label={m.a11y.home}>
             <Wordmark />
-          </a>
+          </Link>
           <div className={styles.status}>
             <LocalTime />
             <Availability />
@@ -38,9 +40,9 @@ export function Header() {
             <ul>
               {links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={cx(styles.navLink, 'link')}>
+                  <Link to={link.href} className={cx(styles.navLink, 'link')}>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

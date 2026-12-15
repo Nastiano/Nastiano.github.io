@@ -15,6 +15,7 @@
   --control: #8a8983;
   --signal: #3155ff;
   --on-signal: #ffffff;
+  --error: #b3261e;
   --wire: color-mix(in srgb, var(--ink) 56%, transparent);
   --block: color-mix(in srgb, var(--ink) 15%, transparent);
   --grid-tint: color-mix(in srgb, var(--signal) 7%, transparent);
@@ -117,6 +118,7 @@
   --control: #6e6d68;
   --signal: #7a8cff;
   --on-signal: #101010;
+  --error: #ff8a80;
 
   --dot: color-mix(in srgb, var(--ink) 14%, transparent);
   --grain-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200.6%200'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23n%29'/%3E%3C/svg%3E");

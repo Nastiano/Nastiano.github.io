@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { en } from '../../src/i18n/en.ts'
 import { es } from '../../src/i18n/es.ts'
-import { detectLanguage } from '../../src/i18n/index.ts'
 
 type Shape = string | Shape[] | { [key: string]: Shape }
 
@@ -44,18 +43,3 @@ describe('translations', () => {
   })
 })
 
-describe('detectLanguage', () => {
-  it('prefers a stored choice', () => {
-    expect(detectLanguage('es', ['en-US'])).toBe('es')
-  })
-
-  it('follows the browser when nothing is stored', () => {
-    expect(detectLanguage(null, ['es-CL', 'en'])).toBe('es')
-    expect(detectLanguage(null, ['fr-FR', 'en-GB'])).toBe('en')
-  })
-
-  it('defaults to English', () => {
-    expect(detectLanguage('de', ['fr-FR'])).toBe('en')
-    expect(detectLanguage(null, [])).toBe('en')
-  })
-})

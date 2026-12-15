@@ -16,6 +16,23 @@ export type WireframeKind =
 
 export type ProjectStatus = 'building' | 'live'
 
+/** 'no' = not yet, 'na' = not applicable, 'planned' = part of the build plan, 'yes' = verified live. */
+export type DeploymentValue = 'no' | 'na' | 'planned' | 'yes'
+
+export interface Deployment {
+  frontend: DeploymentValue
+  backend: DeploymentValue
+  local: DeploymentValue
+  demoData: DeploymentValue
+  simulated: DeploymentValue
+}
+
+export interface StackPlan {
+  frontend: readonly string[]
+  backend: readonly string[]
+  data: readonly string[]
+}
+
 export interface Project {
   slug: string
   number: string
@@ -25,6 +42,8 @@ export interface Project {
   repo: string
   wireframe: WireframeKind
   status: ProjectStatus
+  plan: StackPlan
+  deployment: Deployment
 }
 
 export const projects = [
@@ -37,6 +56,8 @@ export const projects = [
     repo: 'taskflow-mvp',
     wireframe: 'kanban',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'], backend: ['Java 21', 'Spring Boot', 'Spring Data JPA'], data: ['PostgreSQL'] },
+    deployment: { frontend: 'no', backend: 'no', local: 'no', demoData: 'planned', simulated: 'na' },
   },
   {
     slug: 'stockroom',
@@ -47,6 +68,8 @@ export const projects = [
     repo: 'stockroom-mvp',
     wireframe: 'table',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase'], data: ['PostgreSQL', 'Row Level Security'] },
+    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
   },
   {
     slug: 'leadspace',
@@ -57,6 +80,8 @@ export const projects = [
     repo: 'leadspace-mvp',
     wireframe: 'pipeline',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Java 21', 'Spring Boot', 'Spring Data JPA'], data: ['PostgreSQL'] },
+    deployment: { frontend: 'no', backend: 'no', local: 'no', demoData: 'planned', simulated: 'na' },
   },
   {
     slug: 'slot',
@@ -67,6 +92,8 @@ export const projects = [
     repo: 'slot-booking-mvp',
     wireframe: 'calendar',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase'], data: ['PostgreSQL'] },
+    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
   },
   {
     slug: 'ledger',
@@ -77,6 +104,8 @@ export const projects = [
     repo: 'ledger-finance-mvp',
     wireframe: 'finance',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite', 'Charts'], backend: [], data: ['IndexedDB'] },
+    deployment: { frontend: 'no', backend: 'na', local: 'na', demoData: 'planned', simulated: 'na' },
   },
   {
     slug: 'forma',
@@ -87,6 +116,8 @@ export const projects = [
     repo: 'forma-design-system',
     wireframe: 'components',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: [], data: [] },
+    deployment: { frontend: 'no', backend: 'na', local: 'na', demoData: 'na', simulated: 'na' },
   },
   {
     slug: 'objects',
@@ -97,6 +128,8 @@ export const projects = [
     repo: 'objects-ecommerce-mvp',
     wireframe: 'catalog',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Java 21', 'Spring Boot', 'Spring Data JPA'], data: ['PostgreSQL'] },
+    deployment: { frontend: 'no', backend: 'no', local: 'no', demoData: 'planned', simulated: 'planned' },
   },
   {
     slug: 'resolve',
@@ -107,6 +140,8 @@ export const projects = [
     repo: 'resolve-support-mvp',
     wireframe: 'tickets',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase Auth'], data: ['PostgreSQL', 'Row Level Security'] },
+    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
   },
   {
     slug: 'endpoint',
@@ -117,6 +152,8 @@ export const projects = [
     repo: 'endpoint-api-explorer',
     wireframe: 'request',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Java 21', 'Spring Boot', 'OpenAPI'], data: ['Sample data'] },
+    deployment: { frontend: 'no', backend: 'no', local: 'no', demoData: 'planned', simulated: 'na' },
   },
   {
     slug: 'pulse',
@@ -127,10 +164,14 @@ export const projects = [
     repo: 'pulse-analytics-mvp',
     wireframe: 'analytics',
     status: 'building',
+    plan: { frontend: ['React', 'TypeScript', 'Vite', 'Recharts'], backend: [], data: ['CSV files'] },
+    deployment: { frontend: 'no', backend: 'na', local: 'na', demoData: 'planned', simulated: 'na' },
   },
 ] as const satisfies readonly Project[]
 
-export type ProjectSlug = (typeof projects)[number]['slug']
+/** One entry of `projects`, with its literal slug. */
+export type ProjectEntry = (typeof projects)[number]
+export type ProjectSlug = ProjectEntry['slug']
 
 export type Filter = 'all' | Discipline
 
