@@ -103,7 +103,7 @@ export function Hero() {
           </dl>
         </div>
       </div>
-      <SpecOverlay target={sectionRef} name="<Hero />" detail="min-height 100svh" inside />
+      <SpecOverlay target={sectionRef} name="<Hero />" detail="row-gap clamp(48px, 9vh, 128px)" inside />
     </section>
   )
 }
