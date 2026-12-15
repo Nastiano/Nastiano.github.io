@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Backdrop } from './components/Backdrop/Backdrop.tsx'
 import { I18nProvider } from './i18n/I18nProvider.tsx'
 import { BrandBoard } from './pages/BrandBoard.tsx'
 import { Home } from './pages/Home.tsx'
@@ -34,6 +35,7 @@ export function App() {
     <ThemeProvider>
       <I18nProvider>
         <SpecProvider>
+          <Backdrop />
           <div id="top">{route === 'brand' ? <BrandBoard /> : <Home />}</div>
         </SpecProvider>
       </I18nProvider>

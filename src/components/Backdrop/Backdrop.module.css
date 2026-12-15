@@ -1,0 +1,59 @@
+/* Fixed canvas behind everything: content scrolls over a still dot grid. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.dots,
+.spot {
+  background-size: var(--dot-step) var(--dot-step);
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--dot) var(--dot-r), transparent calc(var(--dot-r) + 0.75px));
+}
+
+/* Inspector glow: a denser, signal-blue copy of the grid inside a soft circular mask. */
+.spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--spot-r) * 2);
+  height: calc(var(--spot-r) * 2);
+  background-image: radial-gradient(
+    circle,
+    var(--dot-active) var(--dot-r-active),
+    transparent calc(var(--dot-r-active) + 0.75px)
+  );
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%);
+  opacity: 0;
+  transform: translate3d(-9999px, -9999px, 0);
+  transition: opacity var(--dur-slow) var(--ease-out);
+  will-change: transform;
+}
+
+.spot[data-visible='true'] {
+  opacity: 1;
+}
+
+/* Paper grain: an SVG noise tile, rasterised once at the screen's pixel density. */
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-image);
+  background-size: 180px 180px;
+  opacity: var(--grain-opacity);
+}
+
+@media (forced-colors: active), print {
+  .backdrop {
+    display: none;
+  }
+}

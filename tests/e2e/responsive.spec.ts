@@ -89,6 +89,13 @@ test('filtering keeps complete rows and announces the result', async ({ page }, 
   test.skip((page.viewportSize()?.width ?? 0) < 1024, 'desktop grid only')
   const errors: string[] = []
   await openHome(page, errors)
+  // The backdrop's inspector glow follows the mouse.
+  const spot = page.getByTestId('backdrop-spot')
+  await expect(spot).toHaveAttribute('data-visible', 'false')
+  await page.mouse.move(300, 300)
+  await page.mouse.move(420, 360, { steps: 4 })
+  await expect(spot).toHaveAttribute('data-visible', 'true')
+
   await page.getByRole('button', { name: /^Backend/ }).click()
   await expect(page.getByRole('article')).toHaveCount(3)
   await expect(page.getByText('Showing 3 of 10 projects')).toBeVisible()
