@@ -1,0 +1,146 @@
+# DESIGN SPEC — Ignacio Hormazabal portfolio
+
+Status: **CP1 proposal**, awaiting owner approval. Values marked *measured* come from the running prototype.
+
+## 1. Brief, audience, job
+
+- **Subject:** Ignacio Hormazabal, Computer Science graduate (Chile) who builds digital products where interface design and software engineering meet.
+- **Audience:** recruiters, engineering teams, digital product studios, startups, freelance clients.
+- **Primary job:** prove — through ten working products — that he can take a problem to deployed software, and make it easy to contact him.
+
+## 2. Concept — "Design, with its spec showing"
+
+Every interface carries an invisible layer that engineers read and users never see: grids, measurements, tokens, component names. The portfolio is a quiet editorial surface that can **reveal its own specification**:
+
+- On load, the headline is set, fitted to the screen and briefly measured with redlines — one orchestrated moment.
+- An **Inspect** toggle (header, or the `I` key) shows the 12-column grid, live type metrics and component names anywhere on the site.
+- The portfolio becomes its first case study: it shows how it is built while it is being looked at.
+
+## 3. Reference analysis — atelierbysebas.com/shop
+
+| Principle (brief) | What the reference does | How it is reinterpreted here |
+|---|---|---|
+| Editorial layout, negative space | Generous white space, few elements per view | 12-column grid, flush-left text, sections separated by space before rules |
+| Large expressive type | All-caps headings, big CTAs | Uppercase display set in Archivo and **fitted line-by-line with the width axis** |
+| Minimal navigation | Three items + CTA | Four anchors + EN/ES + Inspect + theme; mobile menu as a native modal dialog |
+| Live/local detail | "LOCAL/" label with a live clock | Local time in Chile with UTC offset — useful for remote hiring |
+| Horizontal typography | Repeating announcement strip | Brief's ticker, speed and direction follow scroll velocity; pausable |
+| Product-oriented presentation | Square product imagery, price, "SHOP NOW" | Ten products with varied proportions, wireframe covers now, real screenshots after build |
+| Strong CTAs | Short uppercase CTAs | Plain verbs in sentence case ("View projects", "Contact me") |
+| Oversized footer wordmark | Lowercase name above © | Fitted uppercase name, same type system as the hero |
+
+Not taken: fashion photography, the discount banner, shop language, the lowercase wordmark, exact composition.
+
+## 4. Tokens
+
+### Color (brief palette, refined only where accessibility required it)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--paper` | `#F5F4F0` | `#101010` | page |
+| `--surface` | `#ECEBE6` | `#1B1B1B` | covers, panels |
+| `--ink` | `#111111` | `#F5F4F0` | text, strong rules |
+| `--graphite` | `#66655F` (was `#777777`) | `#A3A29B` | secondary text |
+| `--rule` | `#D9D8D2` | `#2E2E2B` | hairlines (decorative) |
+| `--control` | `#8A8983` | `#6E6D68` | input borders (≥ 3:1) |
+| `--signal` | `#3155FF` | `#7A8CFF` (was same blue) | selection, focus, inspect layer — nothing else |
+
+Contrast (WCAG 2.x): `#777777` on paper was 4.07:1 (fails AA body text) → `#66655F` 5.31:1. Signal on paper 4.93:1; white on signal 5.42:1. Dark signal `#7A8CFF` on `#101010` 6.36:1 (the light-theme blue would be 3.5:1). An automated test reads `tokens.css` and fails the build if a text pair drops below 4.5:1.
+
+**Accent rule:** signal blue means *selected, focused or inspected*. Remove it and the design still works in monochrome.
+
+### Type
+
+- **Archivo** (variable: weight 100–900, width 62–125%), self-hosted. One family for everything; hierarchy comes from width and weight.
+  - Display: 800, uppercase, tracking −0.012em, leading 0.9, width fitted per line (62–125%).
+  - Headings: 800, width 88%, `clamp(40px → 112px)`.
+  - Text: 400/500, width 100%, 16–18px, leading 1.5, measure ≤ 62ch.
+  - Labels (only where the brief pins uppercase: nav, filters): 600, width 112%, tracking +0.06em.
+- **JetBrains Mono** — only inside the Inspect layer, because that content is code (CSS values, component names). It downloads only when shown.
+
+### Space, grid, breakpoints
+
+- 4px base: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192.
+- Columns 4 / 6 / 12 at < 768 / ≥ 768 / ≥ 1024px. Gutter 16→24px. Margin `clamp(20px, 3.4vw, 64px)`, plus safe-area insets. Max content width 1680px.
+- Section gap `clamp(72px → 160px)`.
+
+### Motion
+
+| Token | Value |
+|---|---|
+| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` |
+| `--dur-fast / base / slow / reveal` | 140 / 240 / 480 / 1000 ms |
+
+## 5. Layout (wireframes)
+
+Desktop 1440:
+```
+IGNACIO HORMAZABAL®   Chile 20:18 UTC−3   ● Open to work      WORK ABOUT TOOLKIT CONTACT   EN/ES  Inspect  ◐
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+DESIGNING INTERFACES.                       ← fitted to full width (width axis)
+ENGINEERING SOLUTIONS.                      ← fitted to full width
+intro (5 col)              facts (4 col)            CTAs (3 col)
+═ DESIGN — DEVELOP — ENGINEER — ITERATE — BUILD — IMPROVE — ════════════ (ticker)
+SELECTED WORK / 2026                        subtitle
+ALL 10  FRONTEND 3  BACKEND 3  FULL-STACK 6  UI/UX 3
+[ 01  8 col 16:10 ][ 02 4 col 4:5 ]
+[ 03 5 col 1:1 ][ 04  7 col 3:2  ]
+[ 05 4 ][ 06 4 ][ 07 4 ]  (4:5)
+[ 08  7 col 3:2 ][ 09 5 col 1:1 ]
+[ 10            12 col 21:9               ]
+LET'S BUILD / SOMETHING USEFUL.  (fitted)
+IGNACIO HORMAZABAL  (fitted footer)
+```
+
+Mobile 375: header = wordmark + menu; hero breaks one word per line (4 fitted lines); one column of projects at 4:3.
+
+Alignment: flush-left, ragged-right text; display lines are justified by the width axis, never by letter-spacing.
+
+## 6. Principles
+
+1. The work is the subject; everything else stays quiet. One signature: the spec layer.
+2. Type is engineered, not decorated: lines are fitted with the width axis, and Inspect shows the numbers.
+3. Signal blue means selection.
+4. Honest content: placeholders say they are placeholders; wireframes are labelled wireframes; demos are labelled demos.
+5. Motion answers actions. The only unprompted motion is the hero's opening sequence and the brief's ticker (pausable).
+6. Density-aware: hairlines snap to physical pixels on every screen density; marks and covers are vector; tap targets ≥ 44px.
+
+## 7. Review against generic defaults (second pass)
+
+Before building, the plan was compared with what a generic "editorial developer portfolio" would look like. Changes made:
+
+| First idea | Why it was generic | Revised |
+|---|---|---|
+| Inter or Space Grotesk | the default "tech" faces | Archivo, chosen for its 62–125% width axis, which powers line fitting |
+| Monospace for every small label | the most common template tell | Mono only for code inside the Inspect layer |
+| Eyebrow labels and "(01)" before each section | decoration, not information | Removed. Numbers stay only on the ten projects and the six-step process (real sequences) |
+| Wireframes drawing in on scroll on every card | scattered reveal effects | Static, procedurally drawn wireframes; selection frame only on hover |
+| "→" appended to CTAs | template chrome | Plain verbs; an external-link icon only where a link leaves the site |
+| Meta joined with middle dots | template chrome | Labelled rows (`<dl>`) |
+| Cursor follower, magnetic buttons, preloader counter | common "creative" defaults | Not used |
+
+Kept on purpose because the brief pins them: the palette, uppercase headings and nav, the ticker text with em dashes, thin separators, square corners.
+
+## 8. Pixel density (owner request)
+
+The browser lays out in CSS pixels and multiplies by the device-pixel ratio (DPR); phone "PPI" maps to DPR between 2× and 4.5×.
+
+- **Hairlines snap to device pixels:** `--hairline = round(DPR × 0.5) / DPR` → 1px @1×, 0.5px @2×, 0.381px @2.625×, 0.667px @3×, 0.444px @4.5× — always whole physical pixels, never blurred. Recomputed when DPR changes (zoom, external monitor).
+- **Wireframe covers** are drawn at the card's measured size in CSS pixels with coordinates snapped to the device-pixel grid.
+- **Type** fits each screen's width exactly; re-fits on resize and rotation.
+- Viewport `viewport-fit=cover` + safe-area insets; small viewport units for full-height areas; `text-size-adjust: 100%`.
+- Hover effects only for `(hover: hover) and (pointer: fine)`.
+
+QA matrix (Playwright emulation, viewport @ DPR): Galaxy S9+ 320×658 @4.5 · Galaxy S24 360×780 @3 · iPhone SE 375×667 @2 · iPhone 17 402×681 @3 · Pixel 7 412×839 @2.625 · iPhone 17 Pro Max 440×763 @3 · iPad Mini 768×1024 @2 · iPad Pro 11 834×1194 @2 · desktop 1440×900 @1 and @2 · 1920×1080 @1.
+
+## 9. Bilingual strategy
+
+- English default; Spanish complete. One component tree; copy lives in `src/i18n/en.ts` and `es.ts`.
+- `es.ts` is typed against `en.ts`: a missing or extra key fails the type check, and a unit test compares the key trees.
+- Selection persists in `localStorage`; first visit follows the browser language; switching re-renders without reloading and updates `<html lang>`, title and description.
+- Copy is written per language, not translated word-for-word (e.g. "Designing interfaces. Engineering solutions." → "Diseño interfaces. Desarrollo soluciones.").
+- Routes per language (`/es/…`) with `hreflang` are decided at CP2.
+
+## 10. Open decision for the owner
+
+**"®" in the wordmark.** In Chile, Ley 19.039 art. 28 b) fines the commercial use of an unregistered mark with the indications of a registered one. The wordmark keeps "®" as briefed; `site.registeredMark` switches it to the frame mark (see the brand board) if the name is not registered with INAPI.
