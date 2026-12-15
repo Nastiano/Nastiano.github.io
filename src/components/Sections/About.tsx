@@ -33,7 +33,12 @@ export function About() {
             <dl className={styles.rows}>
               <div>
                 <dt>{about.education.degree}</dt>
-                <dd>{education.degree}</dd>
+                <dd>
+                  {about.education.degreeName}
+                  {about.education.degreeNote && (
+                    <span className={styles.degreeNote}>{about.education.degreeNote}</span>
+                  )}
+                </dd>
               </div>
               <div>
                 <dt>{about.education.status}</dt>

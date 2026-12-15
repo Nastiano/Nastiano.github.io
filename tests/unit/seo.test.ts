@@ -25,6 +25,7 @@ describe('pageMeta', () => {
       description: expect.any(String),
       url: 'https://nastiano.github.io/',
       address: { '@type': 'PostalAddress', addressCountry: 'CL' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Técnica Federico Santa María' },
       sameAs: ['https://github.com/Nastiano', 'https://www.linkedin.com/in/ignacio-hormazabal-9048b9282'],
     })
     expect(pageMeta('en', { name: 'brand' }).jsonLd).toBeNull()

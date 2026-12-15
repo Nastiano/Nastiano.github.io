@@ -7,6 +7,8 @@ type Shape = string | Shape[] | { [key: string]: Shape }
 /** Reduces a message tree to its structure: object keys, value kinds. */
 function shape(value: unknown): Shape {
   if (typeof value === 'function') return 'function'
+  // `null` marks optional text a language leaves out (typed `string | null` in English).
+  if (value === null) return 'string'
   if (Array.isArray(value)) return ['array', ...(value.length ? [shape(value[0])] : [])] as Shape[]
   if (value && typeof value === 'object') {
     return Object.fromEntries(

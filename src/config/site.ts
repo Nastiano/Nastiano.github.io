@@ -28,10 +28,10 @@ export const site = {
     email: 'ignacio.hormazaval@usm.cl' as string | null,
     linkedin: 'https://www.linkedin.com/in/ignacio-hormazabal-9048b9282' as string | null,
   },
+  /** Degree text per language lives in src/i18n (about.education). */
   education: {
-    degree: 'Computer Science',
-    institution: null as string | null,
-    year: null as number | null,
+    institution: 'Universidad Técnica Federico Santa María' as string | null,
+    year: 2026 as number | null,
   },
   year: 2026,
 } as const

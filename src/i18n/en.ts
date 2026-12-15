@@ -12,7 +12,7 @@ export const en = {
   meta: {
     title: 'Ignacio Hormazabal — Software developer',
     description:
-      'Computer Science graduate building digital products across frontend, backend and interface design.',
+      'Computer Engineering graduate (Ingeniería en Informática, Universidad Técnica Federico Santa María, 2026) building digital products across frontend, backend and interface design.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -38,10 +38,10 @@ export const en = {
     headline: 'Designing interfaces. Engineering solutions.',
     wide: ['Designing interfaces.', 'Engineering solutions.'],
     narrow: ['Designing', 'interfaces.', 'Engineering', 'solutions.'],
-    intro: 'Computer Science graduate working across frontend, backend and digital product design.',
+    intro: 'Computer Engineering graduate working across frontend, backend and digital product design.',
     secondary: 'Combining visual thinking with software engineering.',
     facts: [
-      { term: 'Title', detail: 'Computer Science graduate' },
+      { term: 'Education', detail: 'Computer Engineering graduate, UTFSM' },
       { term: 'Based in', detail: 'Chile' },
       { term: 'Works with', detail: 'React, TypeScript, Java, Spring Boot, PostgreSQL' },
     ],
@@ -150,7 +150,7 @@ export const en = {
   about: {
     title: 'A little about me.',
     paragraphs: [
-      "I'm a Computer Science graduate interested in building digital products that combine thoughtful design and solid engineering.",
+      "I'm a Computer Engineering graduate (Ingeniería en Informática) from Universidad Técnica Federico Santa María, interested in building digital products that combine thoughtful design and solid engineering.",
       'I work across frontend and backend development, with a particular interest in UI/UX and the relationship between how products look, feel and function.',
       'I enjoy turning ideas into functional applications, exploring new technologies and continuously improving my approach to software development.',
     ],
@@ -166,10 +166,12 @@ export const en = {
     education: {
       title: 'Education',
       degree: 'Degree',
+      degreeName: 'Ingeniería en Informática',
+      degreeNote: 'Computer Engineering / Informatics Engineering' as string | null,
       status: 'Status',
-      graduated: 'Graduated',
+      graduated: 'Graduate',
       institution: 'Institution',
-      year: 'Year',
+      year: 'Graduated',
       pending: 'To be added',
     },
   },

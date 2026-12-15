@@ -5,7 +5,7 @@ export const es: Messages = {
   meta: {
     title: 'Ignacio Hormazabal — Desarrollador de software',
     description:
-      'Titulado en Computer Science. Creo productos digitales entre frontend, backend y diseño de interfaces.',
+      'Egresado de Ingeniería en Informática, Universidad Técnica Federico Santa María (2026). Creo productos digitales entre frontend, backend y diseño de interfaces.',
   },
   a11y: {
     skip: 'Saltar al contenido',
@@ -31,10 +31,10 @@ export const es: Messages = {
     headline: 'Diseño interfaces. Desarrollo soluciones.',
     wide: ['Diseño interfaces.', 'Desarrollo soluciones.'],
     narrow: ['Diseño', 'interfaces.', 'Desarrollo', 'soluciones.'],
-    intro: 'Titulado en Computer Science. Trabajo en frontend, backend y diseño de productos digitales.',
+    intro: 'Egresado de Ingeniería en Informática. Trabajo en frontend, backend y diseño de productos digitales.',
     secondary: 'Uno el pensamiento visual con la ingeniería de software.',
     facts: [
-      { term: 'Título', detail: 'Titulado en Computer Science' },
+      { term: 'Formación', detail: 'Egresado de Ingeniería en Informática, UTFSM' },
       { term: 'Ubicación', detail: 'Chile' },
       { term: 'Trabajo con', detail: 'React, TypeScript, Java, Spring Boot, PostgreSQL' },
     ],
@@ -143,7 +143,7 @@ export const es: Messages = {
   about: {
     title: 'Un poco sobre mí.',
     paragraphs: [
-      'Soy titulado en Computer Science y me interesa crear productos digitales que combinen un buen diseño con una base técnica sólida.',
+      'Soy egresado de Ingeniería en Informática de la Universidad Técnica Federico Santa María y me interesa crear productos digitales que combinen un buen diseño con una base técnica sólida.',
       'Trabajo en desarrollo frontend y backend, con especial interés en UI/UX y en la relación entre cómo se ven, se sienten y funcionan los productos digitales.',
       'Me gusta transformar ideas en aplicaciones funcionales, explorar nuevas tecnologías y mejorar continuamente mi forma de desarrollar software.',
     ],
@@ -158,11 +158,13 @@ export const es: Messages = {
     ],
     education: {
       title: 'Formación',
-      degree: 'Título',
+      degree: 'Carrera',
+      degreeName: 'Ingeniería en Informática',
+      degreeNote: null,
       status: 'Estado',
-      graduated: 'Titulado',
+      graduated: 'Egresado',
       institution: 'Institución',
-      year: 'Año',
+      year: 'Egreso',
       pending: 'Por agregar',
     },
   },

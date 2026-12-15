@@ -13,12 +13,12 @@ const copy = {
   en: {
     lines: ['Designing interfaces.', 'Engineering solutions.'],
     role: 'Software developer',
-    title: 'Computer Science graduate',
+    title: 'Computer Engineering graduate · UTFSM',
   },
   es: {
     lines: ['Diseño interfaces.', 'Desarrollo soluciones.'],
     role: 'Desarrollador de software',
-    title: 'Titulado en Computer Science',
+    title: 'Egresado de Ingeniería en Informática · UTFSM',
   },
 }
 

@@ -76,7 +76,7 @@ describe('home page', () => {
     expect(screen.queryByText('<ProjectCard />')).toBeNull()
   })
 
-  it('shows the contact details provided and labels education placeholders', () => {
+  it('shows the contact details provided and the education details', () => {
     render(<App />)
     const contact = within(document.getElementById('contact') as HTMLElement)
     expect(contact.queryByText('To be added')).toBeNull()
@@ -89,8 +89,12 @@ describe('home page', () => {
     )
 
     const about = within(document.getElementById('about') as HTMLElement)
-    expect(about.getByText('Graduated')).toBeTruthy()
-    expect(about.getAllByText('To be added')).toHaveLength(2)
+    expect(about.getByText('Ingeniería en Informática')).toBeTruthy()
+    expect(about.getByText('Computer Engineering / Informatics Engineering')).toBeTruthy()
+    expect(about.getByText('Universidad Técnica Federico Santa María')).toBeTruthy()
+    expect(about.getByText('2026')).toBeTruthy()
+    expect(about.queryByText('To be added')).toBeNull()
+    expect(document.body.textContent).not.toMatch(/Computer Science|student|master|certified/i)
   })
 
   it('enables the contact form now that the site has an address', () => {

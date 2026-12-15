@@ -4,7 +4,7 @@ Status: **CP1 proposal**, awaiting owner approval. Values marked *measured* come
 
 ## 1. Brief, audience, job
 
-- **Subject:** Ignacio Hormazabal, Computer Science graduate (Chile) who builds digital products where interface design and software engineering meet.
+- **Subject:** Ignacio Hormazabal, Computer Engineering graduate (Ingeniería en Informática, Universidad Técnica Federico Santa María, 2026; Chile) who builds digital products where interface design and software engineering meet.
 - **Audience:** recruiters, engineering teams, digital product studios, startups, freelance clients.
 - **Primary job:** prove — through ten working products — that he can take a problem to deployed software, and make it easy to contact him.
 
@@ -98,7 +98,7 @@ Home, after the work grid (CP2):
 ```
 A LITTLE ABOUT ME.
 story (7 col)                                   Education (4 col, surface panel)
-                                                Degree · Status: Graduated · Institution: To be added · Year: To be added
+                                                Degree: Ingeniería en Informática · Status: Graduate · Institution: UTFSM · Graduated: 2026
 What I work on: 6 items, 3 columns, ruled
 TOOLKIT                                         intro (no skill bars or percentages)
 Frontend | Backend | Databases | Design | Tools  (5 ruled lists)

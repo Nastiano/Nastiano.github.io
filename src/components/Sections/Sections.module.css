@@ -91,6 +91,16 @@
   color: var(--graphite);
 }
 
+.rows dd {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.degreeNote {
+  display: block;
+  color: var(--graphite);
+}
+
 .pending {
   color: var(--graphite);
   text-decoration: underline dashed var(--control) 1px;

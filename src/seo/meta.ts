@@ -29,6 +29,9 @@ function person(lang: Lang): Record<string, unknown> {
     description: messages[lang].meta.description,
     url: absolute(lang, { name: 'home' }),
     address: { '@type': 'PostalAddress', addressCountry: 'CL' },
+    ...(site.education.institution
+      ? { alumniOf: { '@type': 'CollegeOrUniversity', name: site.education.institution } }
+      : {}),
     sameAs,
   }
 }
