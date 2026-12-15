@@ -106,8 +106,8 @@ Measured on 2026-12-14 on the local production build (`vite preview`), not on th
 | Check | Result |
 |---|---|
 | Unit and component tests (Vitest) | 83 passed, 13 files |
-| End-to-end (Playwright, Chrome 158) | 49 passed; 83 skipped by design (desktop-only, touch-only and one-desktop-one-phone routing tests) across 11 device profiles |
-| Layout | No horizontal overflow, headline lines within 1px of their container, hairlines on whole device pixels, header targets ≥ 44px, on every profile |
+| End-to-end (Playwright, Chrome 158) | 60 passed; 83 skipped by design (desktop-only, touch-only and one-desktop-one-phone routing tests) across 11 device profiles |
+| Layout | No horizontal overflow, headline lines within 1px of their container, hairlines on whole device pixels, header targets ≥ 44px, no header label broken across lines (both languages), on every profile |
 | Lighthouse 13.8 mobile, median of 3 | Home: Performance 91, Accessibility 100, Best Practices 100, SEO 100. Case study: 99 / 100 / 100 / 100 |
 | Lighthouse 13.8 desktop, median of 3 | Home and case study: 100 / 100 / 100 / 100 |
 | Bundle | JS 338 kB (107 kB gzip), CSS 52 kB (13 kB gzip) |

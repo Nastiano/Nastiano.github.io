@@ -221,7 +221,7 @@ Executed on the local production build (`vite preview`) on 2026-12-14. Not measu
 | Check | Result |
 |---|---|
 | Vitest unit and component tests | 83 passed (13 files): routes, metadata, sitemap, llms.txt, form validation and mailto encoding, routing in the app, contact form behaviour, copy parity, contrast |
-| Playwright, 11 device profiles | 49 passed, 83 skipped by design. New: case-study layout on every profile (Spanish, longest copy), static HTML and metadata for each page type, hydration without console errors, card → case study without reload, back button, header links from a case study, 404, saved-language and Spanish-browser redirects, disabled form |
+| Playwright, 11 device profiles | 60 passed, 83 skipped by design. New: header labels on one line in both languages (also at 1024 and 1280px), case-study layout on every profile (Spanish, longest copy), static HTML and metadata for each page type, hydration without console errors, card → case study without reload, back button, header links from a case study, 404, saved-language and Spanish-browser redirects, disabled form |
 | Lighthouse 13.8, mobile, median of 3 | Home 91 / 100 / 100 / 100 (performance runs 89–96); case study 99 / 100 / 100 / 100 |
 | Lighthouse 13.8, desktop, median of 3 | 100 / 100 / 100 / 100 on both pages |
 
@@ -233,3 +233,4 @@ Problems the checks caught and the fixes applied:
 4. Opening a case study from far down the home page left the new page scrolled (smooth scroll was still running) → page changes jump instantly.
 5. Visual review: "DESARROLLAR" overflowed into the next Process column in Spanish → step names scale with their column (`min(text-xl, 13.5cqi)`); step names misaligned when one description wrapped → steps pack to the top; double section gaps → one gap between sections; the not-found code used signal blue and the code font, against the colour and type rules → graphite, Archivo.
 6. The Content Security Policy blocked the smallest font subsets, which Vite inlines as `data:` URLs (caught by the console-error check) → `font-src 'self' data:`.
+7. Walkthrough review: "Sobre mí" broke onto two lines in the Spanish header between 1024 and about 1300px (present since CP1, missed because no check looked for wrapping) → navigation labels never wrap, and a new end-to-end check fails on any header label that breaks across lines.
