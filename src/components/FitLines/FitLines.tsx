@@ -122,8 +122,10 @@ export function FitLines({
     </>
   )
 
+  const longest = Math.max(1, ...lines.map((line) => line.length))
   const props = {
     id,
+    style: { '--chars': longest } as CSSProperties,
     className: cx(styles.fit, className),
     'data-phase': shownPhase,
     'data-reveal': reveal,

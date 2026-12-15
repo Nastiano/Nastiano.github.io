@@ -1,7 +1,7 @@
 import { useMemo, useRef, type ReactNode } from 'react'
 import type { WireframeKind } from '../../data/projects.ts'
 import { snapStrokeWidth, snapToDevice } from '../../lib/hairline.ts'
-import { cx, useDevicePixelRatio, useElementSize } from '../../lib/hooks.ts'
+import { cx, useDevicePixelRatio, useElementSize, useNearViewport } from '../../lib/hooks.ts'
 import { drawWireframe, type Shape, type Tone } from './draw.ts'
 import styles from './Wireframe.module.css'
 
@@ -70,10 +70,12 @@ function renderShape(shape: Shape, key: number, dpr: number, stroke: number): Re
 /**
  * Schematic of a product's main screen, drawn at the cover's measured size in CSS pixels and
  * snapped to the device-pixel grid, so it stays sharp at 2×, 2.625×, 3× or 4.5×.
+ * Drawn only once the cover nears the viewport, so off-screen covers cost nothing on load.
  */
 export function Wireframe({ kind, label }: { kind: WireframeKind; label: string }) {
   const ref = useRef<HTMLElement>(null)
-  const { width, height } = useElementSize(ref)
+  const near = useNearViewport(ref)
+  const { width, height } = useElementSize(ref, near)
   const dpr = useDevicePixelRatio()
   const w = Math.round(width)
   const h = Math.round(height)
