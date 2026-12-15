@@ -106,7 +106,7 @@ DEVELOPMENT PROCESS
 ──────────────── track fills with scroll ────────────────
 01 DISCOVER  02 DEFINE  03 DESIGN  04 DEVELOP  05 TEST  06 ITERATE
 ┌ Beyond software (surface panel, smaller type) ───────────────┐
-│ 3D asset explorations: tools + 4 dashed placeholder slots    │
+│ 3D asset explorations: tools (images added when available)    │
 │ Current interests and self-directed learning: 4 topics       │
 └──────────────────────────────────────────────────────────────┘
 LET'S BUILD / SOMETHING USEFUL.  channels (email, GitHub, LinkedIn)  + Send a message form

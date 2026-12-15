@@ -30,14 +30,6 @@ export function Beyond() {
                   </div>
                 ))}
               </dl>
-              <ul className={styles.slots}>
-                {threeD.slots.map((slot) => (
-                  <li key={slot} className={styles.slot}>
-                    <strong>{slot}</strong>
-                    <span>{threeD.placeholder}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
             <div>
               <h3 className={styles.subTitle}>{learning.title}</h3>

@@ -104,6 +104,6 @@ describe('home page', () => {
     const ids = [...document.querySelectorAll('main > section[id]')].map((section) => section.id)
     expect(ids).toEqual(['work', 'about', 'toolkit', 'process', 'beyond', 'contact'])
     expect(screen.getByRole('heading', { level: 2, name: 'Development process' })).toBeTruthy()
-    expect(screen.getAllByText('Placeholder until a real image is added')).toHaveLength(4)
+    expect(screen.queryByText(/Placeholder until a real image/)).toBeNull()
   })
 })

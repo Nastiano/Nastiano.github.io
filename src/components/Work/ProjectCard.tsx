@@ -64,7 +64,7 @@ export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardPro
           </p>
           <div className={styles.actions}>
             {project.status === 'live' && (
-              <DemoButton repo={project.repo} />
+              <DemoButton repo={project.repo} className={styles.demoAction} />
             )}
             <a className={styles.source} href={`https://github.com/${site.githubUser}/${project.repo}`} target="_blank" rel="noopener">
               {m.work.source}

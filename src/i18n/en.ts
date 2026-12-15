@@ -204,8 +204,6 @@ export const en = {
         { name: 'Substance Painter', level: 'Basic knowledge' },
         { name: 'Photoshop', level: 'Image editing and texture preparation' },
       ],
-      slots: ['Render', 'Wireframe', 'UV layout', 'Texture preview'],
-      placeholder: 'Placeholder until a real image is added',
     },
     learning: {
       title: 'Current interests and self-directed learning',

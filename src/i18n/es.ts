@@ -197,8 +197,6 @@ export const es: Messages = {
         { name: 'Substance Painter', level: 'Conocimiento básico' },
         { name: 'Photoshop', level: 'Edición de imágenes y preparación de texturas' },
       ],
-      slots: ['Render', 'Wireframe', 'Mapa UV', 'Vista de textura'],
-      placeholder: 'Marcador hasta agregar una imagen real',
     },
     learning: {
       title: 'Intereses actuales y aprendizaje autodirigido',
