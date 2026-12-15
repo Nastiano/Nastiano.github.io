@@ -35,6 +35,7 @@ test('every page is served as static HTML with its own metadata', async ({ reque
     expect(html, page.path).toContain(`<title data-head>${page.title}</title>`)
     expect(html, page.path).toContain(`<link data-head rel="canonical" href="${page.canonical}" />`)
     expect(html, page.path).toMatch(/<div id="root" data-path="[^"]+"><div/)
+    expect(html, page.path).toMatch(/<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-[^']+'/)
   }
   for (const asset of ['/sitemap.xml', '/robots.txt', '/llms.txt', '/og/og-en.png', '/og/og-es.png', '/favicon.svg', '/404.html']) {
     expect((await request.get(asset)).status(), asset).toBe(200)
