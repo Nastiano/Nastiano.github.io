@@ -129,4 +129,4 @@ The design specification, with the concept, tokens, layout, density strategy and
 
 ## Licence
 
-No licence has been chosen yet. Until one is added, all rights are reserved by the author.
+MIT — see [LICENSE](LICENSE).
