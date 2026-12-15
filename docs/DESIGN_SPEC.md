@@ -117,7 +117,7 @@ Case study `/work/<project>/`:
 ← All work
 TASKFLOW                                         ← fitted, one line
 Project 01 | Technologies | Category | Status    (ruled row)
-[ wireframe cover, 21:9 ]
+[ demo screenshot, 16:10 ]
 Brief        BRIEF: overview (lead), problem, objective, target users
 Product      PRODUCT: features, numbered user flow, then dashed "Documented when this project is built." rows
 Engineering  ENGINEERING: planned stack (frontend / backend / data), pending rows
@@ -159,7 +159,7 @@ Kept on purpose because the brief pins them: the palette, uppercase headings and
 The browser lays out in CSS pixels and multiplies by the device-pixel ratio (DPR); phone "PPI" maps to DPR between 2× and 4.5×.
 
 - **Hairlines snap to device pixels:** `--hairline = round(DPR × 0.5) / DPR` → 1px @1×, 0.5px @2×, 0.381px @2.625×, 0.667px @3×, 0.444px @4.5× — always whole physical pixels, never blurred. Recomputed when DPR changes (zoom, external monitor).
-- **Wireframe covers** are drawn at the card's measured size in CSS pixels with coordinates snapped to the device-pixel grid.
+- **Project covers** are real screenshots of each demo (WebP, 720 and 1200 px wide, chosen by `srcset`). The procedural wireframe covers used before the demos existed were removed in December 2026.
 - **Type** fits each screen's width exactly; re-fits on resize and rotation.
 - Viewport `viewport-fit=cover` + safe-area insets; small viewport units for full-height areas; `text-size-adjust: 100%`.
 - Hover effects only for `(hover: hover) and (pointer: fine)`.

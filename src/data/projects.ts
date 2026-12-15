@@ -2,18 +2,6 @@
 
 export type Discipline = 'frontend' | 'backend' | 'full-stack' | 'ui-ux'
 
-export type WireframeKind =
-  | 'kanban'
-  | 'table'
-  | 'pipeline'
-  | 'calendar'
-  | 'finance'
-  | 'components'
-  | 'catalog'
-  | 'tickets'
-  | 'request'
-  | 'analytics'
-
 export type ProjectStatus = 'building' | 'live'
 
 /**
@@ -48,7 +36,6 @@ export interface Project {
   disciplines: readonly Discipline[]
   stack: readonly string[]
   repo: string
-  wireframe: WireframeKind
   status: ProjectStatus
   dataMode: DataMode
   plan: StackPlan
@@ -63,7 +50,6 @@ export const projects = [
     disciplines: ['full-stack', 'backend'],
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
     repo: 'taskflow-mvp',
-    wireframe: 'kanban',
     status: 'live',
     dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'], backend: ['Supabase', 'SQL triggers'], data: ['PostgreSQL', 'Row Level Security'] },
@@ -76,7 +62,6 @@ export const projects = [
     disciplines: ['full-stack'],
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
     repo: 'stockroom-mvp',
-    wireframe: 'table',
     status: 'live',
     dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase'], data: ['PostgreSQL', 'Row Level Security'] },
@@ -89,7 +74,6 @@ export const projects = [
     disciplines: ['full-stack', 'backend'],
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
     repo: 'leadspace-mvp',
-    wireframe: 'pipeline',
     status: 'live',
     dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite', 'dnd-kit'], backend: ['Supabase', 'SQL triggers'], data: ['PostgreSQL', 'Row Level Security'] },
@@ -102,7 +86,6 @@ export const projects = [
     disciplines: ['full-stack'],
     stack: ['React', 'TypeScript', 'Supabase'],
     repo: 'slot-booking-mvp',
-    wireframe: 'calendar',
     status: 'live',
     dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase'], data: ['PostgreSQL'] },
@@ -115,7 +98,6 @@ export const projects = [
     disciplines: ['frontend'],
     stack: ['React', 'TypeScript', 'IndexedDB', 'Recharts'],
     repo: 'ledger-finance-mvp',
-    wireframe: 'finance',
     status: 'live',
     dataMode: 'browser',
     plan: { frontend: ['React', 'TypeScript', 'Vite', 'Recharts'], backend: [], data: ['IndexedDB'] },
@@ -128,7 +110,6 @@ export const projects = [
     disciplines: ['ui-ux', 'frontend'],
     stack: ['React', 'TypeScript', 'Design tokens'],
     repo: 'forma-design-system',
-    wireframe: 'components',
     status: 'live',
     dataMode: 'static',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: [], data: [] },
@@ -141,7 +122,6 @@ export const projects = [
     disciplines: ['full-stack', 'ui-ux'],
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
     repo: 'objects-ecommerce-mvp',
-    wireframe: 'catalog',
     status: 'live',
     dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase', 'SQL functions'], data: ['PostgreSQL', 'Row Level Security'] },
@@ -154,7 +134,6 @@ export const projects = [
     disciplines: ['full-stack'],
     stack: ['React', 'TypeScript', 'Supabase Auth', 'Row Level Security'],
     repo: 'resolve-support-mvp',
-    wireframe: 'tickets',
     status: 'live',
     dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase Auth'], data: ['PostgreSQL', 'Row Level Security'] },
@@ -167,7 +146,6 @@ export const projects = [
     disciplines: ['backend'],
     stack: ['React', 'TypeScript', 'Supabase Edge Functions', 'IndexedDB'],
     repo: 'endpoint-api-explorer',
-    wireframe: 'request',
     status: 'live',
     dataMode: 'browserApi',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase Edge Function'], data: ['Sample data', 'IndexedDB'] },
@@ -180,7 +158,6 @@ export const projects = [
     disciplines: ['frontend', 'ui-ux'],
     stack: ['React', 'TypeScript', 'Recharts', 'CSV'],
     repo: 'pulse-analytics-mvp',
-    wireframe: 'analytics',
     status: 'live',
     dataMode: 'browser',
     plan: { frontend: ['React', 'TypeScript', 'Vite', 'Recharts'], backend: [], data: ['CSV files'] },
