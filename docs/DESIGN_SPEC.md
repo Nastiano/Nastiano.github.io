@@ -52,7 +52,7 @@ Contrast (WCAG 2.x): `#777777` on paper was 4.07:1 (fails AA body text) → `#66
 ### Type
 
 - **Archivo** (variable: weight 100–900, width 62–125%), self-hosted. One family for everything; hierarchy comes from width and weight.
-  - Display: 800, uppercase, tracking −0.012em, leading 0.9, width fitted per line (62–125%).
+  - Display: 800, uppercase, tracking −0.012em, leading 0.9, width fitted per line on the `wdth` axis (62–125) through `font-variation-settings`. *Measured:* Chrome rounds `font-stretch` to 0.25% steps, which left lines up to 2.4px short on a 1,325px measure; the variation setting keeps full precision.
   - Headings: 800, width 88%, `clamp(40px → 112px)`.
   - Text: 400/500, width 100%, 16–18px, leading 1.5, measure ≤ 62ch.
   - Labels (only where the brief pins uppercase: nav, filters): 600, width 112%, tracking +0.06em.
@@ -100,7 +100,7 @@ Alignment: flush-left, ragged-right text; display lines are justified by the wid
 
 1. The work is the subject; everything else stays quiet. One signature: the spec layer.
 2. Type is engineered, not decorated: lines are fitted with the width axis, and Inspect shows the numbers.
-3. Signal blue means selection.
+3. Signal blue means selected, focused or inspected (plus the live availability dot).
 4. Honest content: placeholders say they are placeholders; wireframes are labelled wireframes; demos are labelled demos.
 5. Motion answers actions. The only unprompted motion is the hero's opening sequence and the brief's ticker (pausable).
 6. Density-aware: hairlines snap to physical pixels on every screen density; marks and covers are vector; tap targets ≥ 44px.
@@ -130,6 +130,7 @@ The browser lays out in CSS pixels and multiplies by the device-pixel ratio (DPR
 - **Type** fits each screen's width exactly; re-fits on resize and rotation.
 - Viewport `viewport-fit=cover` + safe-area insets; small viewport units for full-height areas; `text-size-adjust: 100%`.
 - Hover effects only for `(hover: hover) and (pointer: fine)`.
+- Line sets follow the screen: phones and portrait tablets (container < 1,100px) set the headline one word per line; landscape tablets and desktops use two lines. A short word may grow up to 1.6× so every line still spans the measure (e.g. "DISEÑO").
 
 QA matrix (Playwright emulation, viewport @ DPR): Galaxy S9+ 320×658 @4.5 · Galaxy S24 360×780 @3 · iPhone SE 375×667 @2 · iPhone 17 402×681 @3 · Pixel 7 412×839 @2.625 · iPhone 17 Pro Max 440×763 @3 · iPad Mini 768×1024 @2 · iPad Pro 11 834×1194 @2 · desktop 1440×900 @1 and @2 · 1920×1080 @1.
 
@@ -144,3 +145,28 @@ QA matrix (Playwright emulation, viewport @ DPR): Galaxy S9+ 320×658 @4.5 · Ga
 ## 10. Open decision for the owner
 
 **"®" in the wordmark.** In Chile, Ley 19.039 art. 28 b) fines the commercial use of an unregistered mark with the indications of a registered one. The wordmark keeps "®" as briefed; `site.registeredMark` switches it to the frame mark (see the brand board) if the name is not registered with INAPI.
+
+## 11. Measured in the prototype (CP1 QA)
+
+Executed checks, not estimates. Tooling: Vitest 5.1.2, Playwright 1.66 driving Chrome for Testing 158 with 11 device profiles.
+
+| Check (every device profile) | Result |
+|---|---|
+| Page never wider than the device (compared with the configured width, since mobile emulation widens `innerWidth` to fit overflow) | pass |
+| Each headline line within 1px of its container, in English and in Spanish | pass |
+| Hairline lands on whole physical pixels (1px @1×, 0.5px @2×, 0.381px @2.625×, 0.667px @3×, 0.444px @4.5×) | pass |
+| Header tap targets ≥ 44 CSS px | pass |
+| Opening redlines fade after the intro | pass |
+| No console errors | pass |
+| Filters (desktop) and modal menu with Escape + focus return (touch) | pass |
+
+Problems the checks caught and the fixes applied:
+
+1. Unfitted lines widened the hero's implicit grid column, so the fit measured an inflated width → `grid-template-columns: minmax(0, 1fr)`.
+2. The idle measuring probe kept 100px text and widened the page by 133px at 1440px → the probe is emptied after each fit.
+3. `font-stretch` quantisation in Chrome → `font-variation-settings: "wdth"`.
+4. Header 13px too wide at 320px → icon-only menu button below 360px; its label stays available to screen readers.
+5. The opening redlines never faded (the effect cancelled its own timer) → fixed, with an end-to-end assertion.
+6. Visual review: empty band in the desktop hero → the ticker now shows in the first screen; mobile CTAs moved before the facts (DOM order, not CSS `order`); the ticker's pause control no longer covers the words; portrait tablets use the four-line headline.
+
+Not measured yet: Lighthouse scores and real-device performance (scheduled for CP2 and CP6).
