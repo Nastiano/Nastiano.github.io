@@ -16,7 +16,7 @@ export const site = {
    * commercial use of an unregistered mark with registered-mark indications. Keep `true` only if
    * the name is registered with INAPI; `false` shows the frame mark instead.
    */
-  registeredMark: true,
+  registeredMark: false,
   country: 'Chile',
   /** IANA zone used for the live clock (mainland Chile). */
   timeZone: 'America/Santiago',

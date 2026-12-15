@@ -34,7 +34,7 @@
 .end {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: clamp(var(--space-5), 2vw, var(--space-6));
 }
 
 .end {
@@ -55,7 +55,8 @@
 
 .nav ul {
   display: flex;
-  gap: var(--space-5);
+  /* Tightens a little between 1024 and ~1400px, where the Spanish labels are longest. */
+  gap: clamp(var(--space-4), 1.7vw, var(--space-5));
 }
 
 .navLink {
