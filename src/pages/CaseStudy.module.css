@@ -69,6 +69,20 @@
   }
 }
 
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+@media (min-width: 64rem) {
+  .cover {
+    aspect-ratio: 16 / 9;
+  }
+}
+
 .coverNote {
   position: absolute;
   left: var(--space-3);

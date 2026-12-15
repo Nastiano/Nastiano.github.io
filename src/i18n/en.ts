@@ -3,6 +3,8 @@ import type { ProjectSlug } from '../data/projects.ts'
 interface ProjectCopy {
   category: string
   summary: string
+  /** Technical focus, one line. */
+  focus: string
 }
 
 export const en = {
@@ -54,57 +56,75 @@ export const en = {
     play: 'Play the moving text',
   },
   work: {
-    title: 'Selected work / 2026',
-    subtitle: 'Ten functional experiments in software engineering and digital product development.',
+    title: 'Selected Projects',
+    subtitle: 'Ten working applications, each in its own repository with its own design. Open the live demo or read the source.',
     filterLabel: 'Filter projects by discipline',
     filters: { all: 'All', frontend: 'Frontend', backend: 'Backend', 'full-stack': 'Full-stack', 'ui-ux': 'UI/UX' },
     showing: (shown: number, total: number) => `Showing ${shown} of ${total} projects`,
     status: { building: 'In development', live: 'Live' },
-    pendingLinks: 'Live demo and repository open when it ships.',
+    demo: 'View live demo',
+    source: 'View source',
+    newTab: '(opens in a new tab)',
+    dataMode: {
+      local: 'Demo data in your browser · Supabase-ready',
+      browser: 'No backend · data stays in your browser',
+      static: 'Static site · no data',
+      browserApi: 'Demo API runs in the page',
+    },
     readCase: 'Read the case study',
-    coverNote: 'Wireframe',
-    coverLabel: (name: string) => `Wireframe of the ${name} main screen`,
+    coverNote: 'Screenshot',
+    coverLabel: (name: string) => `Screenshot of the ${name} demo`,
     stackLabel: 'Technologies',
     projects: {
       taskflow: {
         category: 'Project management',
-        summary: 'Kanban task manager with drag and drop, labels, due dates and a REST API.',
+        summary: 'Kanban task manager with drag and drop, labels, due dates and filters.',
+        focus: 'Keyboard-accessible drag and drop · Row Level Security',
       },
       stockroom: {
         category: 'Inventory management',
         summary: 'Inventory control with SKUs, stock movements, low-stock alerts and CSV export.',
+        focus: 'Stock changed only by movements, enforced in the database',
       },
       leadspace: {
         category: 'CRM',
         summary: 'Lightweight CRM for contacts, companies and a deal pipeline with follow-ups.',
+        focus: 'Pipeline rules enforced by PostgreSQL triggers',
       },
       slot: {
         category: 'Booking system',
         summary: 'Appointment booking with live availability and no double bookings.',
+        focus: 'Santiago time zone · overlap-proof bookings',
       },
       ledger: {
         category: 'Personal finance',
         summary: 'Personal finance tracker with budgets, monthly summaries and charts.',
+        focus: 'IndexedDB storage · charts with a table view',
       },
       forma: {
         category: 'Design system',
         summary: 'Design system with tokens, themes and fifteen accessible React components.',
+        focus: 'Tokens with AA contrast · light and dark themes',
       },
       objects: {
         category: 'E-commerce',
         summary: 'Editorial storefront with cart, wishlist and a simulated checkout.',
+        focus: 'Server-side pricing · checkout without payment',
       },
       resolve: {
         category: 'Customer support',
         summary: 'Support desk for tickets, assignment, comments and resolution.',
+        focus: 'Customer and agent roles enforced by RLS',
       },
       endpoint: {
         category: 'API development',
-        summary: 'REST client for building, sending and timing HTTP requests.',
+        summary: 'REST client for building, sending and timing HTTP requests against a demo API.',
+        focus: 'One API file runs in the browser or as an Edge Function',
       },
       pulse: {
         category: 'Analytics',
         summary: 'Analytics dashboard with KPIs, period comparisons and CSV import.',
+        focus: 'Period comparison · CSV upload checked line by line',
       },
     } satisfies Record<ProjectSlug, ProjectCopy>,
   },

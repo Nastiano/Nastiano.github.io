@@ -20,7 +20,24 @@ describe('home page', () => {
     expect(document.title).toBe('Ignacio Hormazabal — Desarrollador de software')
     expect(screen.getByRole('heading', { level: 1, name: 'Diseño interfaces. Desarrollo soluciones.' })).toBeTruthy()
     expect(screen.getAllByRole('link', { name: 'Trabajo' }).length).toBeGreaterThan(0)
-    expect(screen.queryByText('Selected work / 2026')).toBeNull()
+    expect(screen.getByRole('heading', { level: 2, name: 'Proyectos Seleccionados' })).toBeTruthy()
+    expect(screen.getAllByRole('link', { name: /^Ver demo en vivo/ })).toHaveLength(10)
+  })
+
+  it('links every card to its own live demo and repository, with a real screenshot', () => {
+    render(<App />)
+    const repos = ['taskflow-mvp', 'stockroom-mvp', 'leadspace-mvp', 'slot-booking-mvp', 'ledger-finance-mvp', 'forma-design-system', 'objects-ecommerce-mvp', 'resolve-support-mvp', 'endpoint-api-explorer', 'pulse-analytics-mvp']
+    const cards = screen.getAllByRole('article')
+    expect(cards).toHaveLength(10)
+    cards.forEach((card, i) => {
+      const demo = within(card).getByRole('link', { name: /^View live demo/ })
+      expect(demo.getAttribute('href')).toBe(`https://nastiano.github.io/${repos[i]}/`)
+      expect(demo.getAttribute('target')).toBe('_blank')
+      expect(within(card).getByRole('link', { name: /^View source/ }).getAttribute('href')).toBe(`https://github.com/Nastiano/${repos[i]}`)
+      const img = within(card).getByRole('img')
+      expect(img.getAttribute('alt')).toMatch(/^Screenshot of the .+ demo$/)
+      expect(img.getAttribute('src')).toMatch(/\/images\/projects\/[a-z]+-preview\.webp$/)
+    })
   })
 
   it('filters projects and announces how many are shown', async () => {

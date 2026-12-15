@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Footer } from '../components/Footer/Footer.tsx'
 import { FitLines } from '../components/FitLines/FitLines.tsx'
 import { Header } from '../components/Header/Header.tsx'
-import { Wireframe } from '../components/Wireframe/Wireframe.tsx'
+import { ProjectPreview } from '../components/Work/ProjectPreview.tsx'
 import { site } from '../config/site.ts'
 import { caseStudies } from '../data/case-studies.ts'
 import { projects, type DeploymentValue, type ProjectSlug } from '../data/projects.ts'
@@ -99,7 +99,7 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
           </header>
 
           <figure className={styles.cover}>
-            <Wireframe kind={project.wireframe} label={m.work.coverLabel(project.name)} />
+            <ProjectPreview slug={project.slug} alt={m.work.coverLabel(project.name)} sizesDesktop={12} />
             <span className={styles.coverNote}>{m.work.coverNote}</span>
           </figure>
 
@@ -231,15 +231,27 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
                   <div>
                     <dt>{cs.sections.demo}</dt>
                     <dd>
-                      {site.pagesOrigin.replace('https://', '')}/{project.repo}/
-                      <span className={styles.note}>{cs.pendingLink}</span>
+                      {project.status === 'live' ? (
+                        <a href={`${site.pagesOrigin}/${project.repo}/`} target="_blank" rel="noopener">
+                          {site.pagesOrigin.replace('https://', '')}/{project.repo}/
+                          <span className="sr-only"> {m.work.newTab}</span>
+                        </a>
+                      ) : (
+                        <>
+                          {site.pagesOrigin.replace('https://', '')}/{project.repo}/
+                          <span className={styles.note}>{cs.pendingLink}</span>
+                        </>
+                      )}
+                      <span className={styles.note}>{m.work.dataMode[project.dataMode]}</span>
                     </dd>
                   </div>
                   <div>
                     <dt>{cs.sections.repo}</dt>
                     <dd>
-                      github.com/{site.githubUser}/{project.repo}
-                      <span className={styles.note}>{cs.pendingLink}</span>
+                      <a href={`https://github.com/${site.githubUser}/${project.repo}`} target="_blank" rel="noopener">
+                        github.com/{site.githubUser}/{project.repo}
+                        <span className="sr-only"> {m.work.newTab}</span>
+                      </a>
                     </dd>
                   </div>
                 </dl>

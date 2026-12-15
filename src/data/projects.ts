@@ -16,6 +16,14 @@ export type WireframeKind =
 
 export type ProjectStatus = 'building' | 'live'
 
+/**
+ * How the published demo gets its data. Shown on cards so nobody mistakes a demo for a production service.
+ * local: Supabase-ready app running on demo data in the visitor's browser (database not connected yet).
+ * browser: no backend by design; data stays in the browser. static: no data at all.
+ * browserApi: demo API running inside the page; its Edge Function version is not deployed.
+ */
+export type DataMode = 'local' | 'browser' | 'static' | 'browserApi'
+
 /** 'no' = not yet, 'na' = not applicable, 'planned' = part of the build plan, 'yes' = verified live. */
 export type DeploymentValue = 'no' | 'na' | 'planned' | 'yes'
 
@@ -42,6 +50,7 @@ export interface Project {
   repo: string
   wireframe: WireframeKind
   status: ProjectStatus
+  dataMode: DataMode
   plan: StackPlan
   deployment: Deployment
 }
@@ -55,9 +64,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
     repo: 'taskflow-mvp',
     wireframe: 'kanban',
-    status: 'building',
+    status: 'live',
+    dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'], backend: ['Supabase', 'SQL triggers'], data: ['PostgreSQL', 'Row Level Security'] },
-    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'no', local: 'na', demoData: 'yes', simulated: 'na' },
   },
   {
     slug: 'stockroom',
@@ -67,9 +77,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
     repo: 'stockroom-mvp',
     wireframe: 'table',
-    status: 'building',
+    status: 'live',
+    dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase'], data: ['PostgreSQL', 'Row Level Security'] },
-    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'no', local: 'na', demoData: 'yes', simulated: 'na' },
   },
   {
     slug: 'leadspace',
@@ -79,9 +90,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
     repo: 'leadspace-mvp',
     wireframe: 'pipeline',
-    status: 'building',
+    status: 'live',
+    dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite', 'dnd-kit'], backend: ['Supabase', 'SQL triggers'], data: ['PostgreSQL', 'Row Level Security'] },
-    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'no', local: 'na', demoData: 'yes', simulated: 'na' },
   },
   {
     slug: 'slot',
@@ -91,9 +103,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Supabase'],
     repo: 'slot-booking-mvp',
     wireframe: 'calendar',
-    status: 'building',
+    status: 'live',
+    dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase'], data: ['PostgreSQL'] },
-    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'no', local: 'na', demoData: 'yes', simulated: 'na' },
   },
   {
     slug: 'ledger',
@@ -103,9 +116,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'IndexedDB', 'Recharts'],
     repo: 'ledger-finance-mvp',
     wireframe: 'finance',
-    status: 'building',
+    status: 'live',
+    dataMode: 'browser',
     plan: { frontend: ['React', 'TypeScript', 'Vite', 'Recharts'], backend: [], data: ['IndexedDB'] },
-    deployment: { frontend: 'no', backend: 'na', local: 'na', demoData: 'planned', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'na', local: 'na', demoData: 'yes', simulated: 'na' },
   },
   {
     slug: 'forma',
@@ -115,9 +129,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Design tokens'],
     repo: 'forma-design-system',
     wireframe: 'components',
-    status: 'building',
+    status: 'live',
+    dataMode: 'static',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: [], data: [] },
-    deployment: { frontend: 'no', backend: 'na', local: 'na', demoData: 'na', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'na', local: 'na', demoData: 'na', simulated: 'na' },
   },
   {
     slug: 'objects',
@@ -127,9 +142,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
     repo: 'objects-ecommerce-mvp',
     wireframe: 'catalog',
-    status: 'building',
+    status: 'live',
+    dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase', 'SQL functions'], data: ['PostgreSQL', 'Row Level Security'] },
-    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'planned' },
+    deployment: { frontend: 'yes', backend: 'no', local: 'na', demoData: 'yes', simulated: 'yes' },
   },
   {
     slug: 'resolve',
@@ -139,9 +155,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Supabase Auth', 'Row Level Security'],
     repo: 'resolve-support-mvp',
     wireframe: 'tickets',
-    status: 'building',
+    status: 'live',
+    dataMode: 'local',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase Auth'], data: ['PostgreSQL', 'Row Level Security'] },
-    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'no', local: 'na', demoData: 'yes', simulated: 'na' },
   },
   {
     slug: 'endpoint',
@@ -151,9 +168,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Supabase Edge Functions', 'IndexedDB'],
     repo: 'endpoint-api-explorer',
     wireframe: 'request',
-    status: 'building',
+    status: 'live',
+    dataMode: 'browserApi',
     plan: { frontend: ['React', 'TypeScript', 'Vite'], backend: ['Supabase Edge Function'], data: ['Sample data', 'IndexedDB'] },
-    deployment: { frontend: 'no', backend: 'no', local: 'na', demoData: 'planned', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'no', local: 'na', demoData: 'yes', simulated: 'na' },
   },
   {
     slug: 'pulse',
@@ -163,9 +181,10 @@ export const projects = [
     stack: ['React', 'TypeScript', 'Recharts', 'CSV'],
     repo: 'pulse-analytics-mvp',
     wireframe: 'analytics',
-    status: 'building',
+    status: 'live',
+    dataMode: 'browser',
     plan: { frontend: ['React', 'TypeScript', 'Vite', 'Recharts'], backend: [], data: ['CSV files'] },
-    deployment: { frontend: 'no', backend: 'na', local: 'na', demoData: 'planned', simulated: 'na' },
+    deployment: { frontend: 'yes', backend: 'na', local: 'na', demoData: 'yes', simulated: 'na' },
   },
 ] as const satisfies readonly Project[]
 

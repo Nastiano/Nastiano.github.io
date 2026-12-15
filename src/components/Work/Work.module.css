@@ -10,7 +10,8 @@
 }
 
 .title {
-  font-size: var(--text-2xl);
+  /* "Seleccionados" is one long word: the size follows the viewport so it never overflows a 320px screen. */
+  font-size: min(var(--text-2xl), 11.5vw);
   font-weight: 800;
   font-stretch: var(--stretch-heading);
   line-height: var(--leading-display);
@@ -211,9 +212,21 @@
     opacity: 1;
   }
 
-  .card:hover .cover svg {
-    transform: scale(1.015);
+  .card:hover .cover svg,
+  .card:hover .cover img {
+    transform: scale(1.025);
   }
+}
+
+/* Screenshots: anchored top-left so the app header always shows, whatever the cover ratio. */
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transform-origin: left top;
+  transition: transform var(--dur-slow) var(--ease-out);
 }
 
 .body {
@@ -253,6 +266,13 @@
 .summary {
   grid-column: 1 / -1;
   max-width: 52ch;
+}
+
+.focus {
+  grid-column: 1 / -1;
+  max-width: 56ch;
+  font-size: var(--text-sm);
+  color: var(--graphite);
 }
 
 .stack {
@@ -319,8 +339,70 @@
   opacity: 1;
 }
 
-.read {
+.actions {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-1);
+}
+
+/* Demo and source links sit above the card's stretched link, so each stays its own target. */
+.demo,
+.source {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.demo {
+  padding: 0 0.95rem;
+  background: var(--ink);
+  color: var(--paper);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.demo:hover {
+  background: var(--signal);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.demo:hover .arrow,
+.demo:focus-visible .arrow {
+  transform: translate(2px, -2px);
+}
+
+.source {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--control);
+  text-underline-offset: 0.25em;
+}
+
+.source:hover {
+  text-decoration-color: var(--ink);
+}
+
+.demo:focus-visible,
+.source:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.read {
+  margin-left: auto;
   font-size: var(--text-sm);
   font-weight: 600;
 }

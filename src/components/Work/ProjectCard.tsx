@@ -4,7 +4,8 @@ import { useI18n } from '../../i18n/context.ts'
 import { Link } from '../../router/Link.tsx'
 import { pathFor } from '../../router/routes.ts'
 import { SpecOverlay } from '../../spec/SpecOverlay.tsx'
-import { Wireframe } from '../Wireframe/Wireframe.tsx'
+import { site } from '../../config/site.ts'
+import { ProjectPreview } from './ProjectPreview.tsx'
 import { RATIOS } from './layout.ts'
 import styles from './Work.module.css'
 
@@ -32,7 +33,7 @@ export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardPro
     <li className={styles.item} style={style}>
       <article ref={cardRef} className={styles.card} aria-labelledby={titleId}>
         <div className={styles.cover}>
-          <Wireframe kind={project.wireframe} label={m.work.coverLabel(project.name)} />
+          <ProjectPreview slug={project.slug} alt={m.work.coverLabel(project.name)} sizesDesktop={spanDesktop} />
           <span className={styles.coverNote}>{m.work.coverNote}</span>
           <span className={styles.selection} aria-hidden="true">
             <span />
@@ -50,6 +51,7 @@ export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardPro
           </h3>
           <p className={styles.category}>{copy.category}</p>
           <p className={styles.summary}>{copy.summary}</p>
+          <p className={styles.focus}>{copy.focus}</p>
           <ul className={styles.stack} aria-label={m.work.stackLabel}>
             {project.stack.map((technology) => (
               <li key={technology}>{technology}</li>
@@ -58,11 +60,26 @@ export function ProjectCard({ project, spanDesktop, spanTablet }: ProjectCardPro
           <p className={styles.status}>
             <span className={styles.statusMark} aria-hidden="true" />
             <span>{m.work.status[project.status]}</span>
-            <span className={styles.pending}>{m.work.pendingLinks}</span>
+            <span className={styles.pending}>{m.work.dataMode[project.dataMode]}</span>
           </p>
-          <p className={styles.read} aria-hidden="true">
-            <span>{m.work.readCase}</span>
-          </p>
+          <div className={styles.actions}>
+            {project.status === 'live' && (
+              <a className={styles.demo} href={`${site.pagesOrigin}/${project.repo}/`} target="_blank" rel="noopener">
+                {m.work.demo}
+                <span className={styles.arrow} aria-hidden="true">
+                  ↗
+                </span>
+                <span className="sr-only"> {m.work.newTab}</span>
+              </a>
+            )}
+            <a className={styles.source} href={`https://github.com/${site.githubUser}/${project.repo}`} target="_blank" rel="noopener">
+              {m.work.source}
+              <span className="sr-only"> {m.work.newTab}</span>
+            </a>
+            <span className={styles.read} aria-hidden="true">
+              <span>{m.work.readCase}</span>
+            </span>
+          </div>
         </div>
         <SpecOverlay
           target={cardRef}

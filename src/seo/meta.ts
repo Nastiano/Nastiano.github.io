@@ -130,7 +130,8 @@ export function llmsTxt(): string {
   const work = projects
     .map((project) => {
       const copy = m.work.projects[project.slug]
-      return `- [${project.name}](${absolute('en', { name: 'work', slug: project.slug })}): ${copy.category}. ${copy.summary} Status: ${m.work.status[project.status].toLowerCase()}.`
+      const demo = project.status === 'live' ? ` Demo: ${site.pagesOrigin}/${project.repo}/ (${m.work.dataMode[project.dataMode].toLowerCase()}).` : ''
+      return `- [${project.name}](${absolute('en', { name: 'work', slug: project.slug })}): ${copy.category}. ${copy.summary}${demo} Source: https://github.com/${site.githubUser}/${project.repo}`
     })
     .join('\n')
   return [
@@ -138,7 +139,7 @@ export function llmsTxt(): string {
     '',
     `> ${m.meta.description} Based in ${site.country}.`,
     '',
-    `The site is available in English (${absolute('en', { name: 'home' })}) and Spanish (${absolute('es', { name: 'home' })}). The projects below are in development; each page says what is built and what is planned.`,
+    `The site is available in English (${absolute('en', { name: 'home' })}) and Spanish (${absolute('es', { name: 'home' })}). Each project below is a working demo application in its own repository, published on GitHub Pages; each page says how the demo gets its data.`,
     '',
     '## Projects',
     '',

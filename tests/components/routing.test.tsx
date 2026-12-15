@@ -48,13 +48,14 @@ describe('routing', () => {
     expect(screen.getByRole('link', { name: /All work/ })).toBeTruthy()
   })
 
-  it('shows the planned stack and an honest deployment status', () => {
+  it('shows an honest deployment status and the real demo and source links', () => {
     at('/work/ledger/')
     render(<App />)
     expect(screen.getByText('Deployment status')).toBeTruthy()
-    expect(screen.getAllByText('Not yet').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Not applicable').length).toBeGreaterThan(0)
-    expect(screen.queryByText('Live')).toBeNull()
+    expect(screen.getByText('No backend · data stays in your browser')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /nastiano\.github\.io\/ledger-finance-mvp\// }).getAttribute('href')).toBe('https://nastiano.github.io/ledger-finance-mvp/')
+    expect(screen.getByRole('link', { name: /github\.com\/Nastiano\/ledger-finance-mvp/ }).getAttribute('href')).toBe('https://github.com/Nastiano/ledger-finance-mvp')
   })
 
   it('renders a not-found page that search engines skip', async () => {
