@@ -223,6 +223,14 @@
   color: var(--graphite);
 }
 
+/* Tablets: two rows of three, each step keeping its vertical rule. */
+@media (min-width: 48rem) {
+  .stepList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-7) var(--gutter);
+  }
+}
+
 @media (min-width: 64rem) {
   .steps {
     padding-top: var(--space-6);
@@ -344,6 +352,14 @@
 
 .tools dt {
   font-weight: 600;
+}
+
+/* The narrowest phones (320px) stack the level under the tool name. */
+@media (max-width: 22.5rem) {
+  .tools > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 .tools dd {
