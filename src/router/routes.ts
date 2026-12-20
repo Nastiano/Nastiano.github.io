@@ -4,7 +4,6 @@ import type { Lang } from '../i18n/index.ts'
 export type Route =
   | { name: 'home' }
   | { name: 'work'; slug: ProjectSlug }
-  | { name: 'brand' }
   | { name: 'notFound' }
 
 export interface RouteLocation {
@@ -33,7 +32,7 @@ export function parsePath(pathname: string, hash = ''): RouteLocation {
   if (segments.length === 0) route = { name: 'home' }
   else if (segments[0] === 'work' && segments.length === 2 && SLUGS.has(segments[1])) {
     route = { name: 'work', slug: segments[1] as ProjectSlug }
-  } else if (segments[0] === 'brand' && segments.length === 1) route = { name: 'brand' }
+  }
   return { lang, route, path, hash }
 }
 
@@ -43,8 +42,6 @@ export function pathFor(lang: Lang, route: Route): string {
   switch (route.name) {
     case 'work':
       return `${prefix}/work/${route.slug}/`
-    case 'brand':
-      return `${prefix}/brand/`
     default:
       return `${prefix}/`
   }
@@ -63,7 +60,6 @@ export function prerenderPages(): PrerenderPage[] {
   const routes: Route[] = [
     { name: 'home' },
     ...projects.map((project): Route => ({ name: 'work', slug: project.slug })),
-    { name: 'brand' },
   ]
   const pages: PrerenderPage[] = []
   for (const lang of ['en', 'es'] as const) {

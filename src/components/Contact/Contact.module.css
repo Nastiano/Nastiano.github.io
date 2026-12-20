@@ -4,46 +4,74 @@
   border-top: var(--hairline) solid var(--ink);
 }
 
-.channels {
-  margin-top: var(--space-8);
-  row-gap: var(--space-4);
-}
-
-.channel {
-  grid-column: 1 / -1;
+.layout {
   display: grid;
-  gap: var(--space-1);
-  padding-top: var(--space-3);
-  border-top: var(--hairline) solid var(--rule);
-}
-
-@media (min-width: 48rem) {
-  .channel {
-    grid-column: span 2;
-  }
+  gap: var(--space-8);
+  margin-top: var(--space-8);
 }
 
 @media (min-width: 64rem) {
-  .channel {
-    grid-column: span 4;
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+
+  .accounts {
+    grid-column: 1 / span 4;
+  }
+
+  .form {
+    grid-column: 6 / span 7;
   }
 }
 
-.channel dt {
+.accounts {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.accountsTitle {
   font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--graphite);
 }
 
-.channel dd {
-  font-size: var(--text-lg);
-  font-weight: 500;
+.accountList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.value {
-  display: inline-flex;
+/* One bordered button per account; it fills with ink on hover, like the demo buttons. */
+.account {
+  display: flex;
   align-items: center;
-  gap: 0.35em;
-  min-height: var(--tap);
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding-inline: var(--space-5);
+  border: var(--hairline) solid var(--ink);
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.account:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.account:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
 }
 
 .external {
@@ -60,24 +88,27 @@
   text-underline-offset: 0.3em;
 }
 
-/* Contact form */
+/* Contact form: a bordered panel with boxed fields. */
 .form {
   display: grid;
   gap: var(--space-5);
-  margin-top: var(--space-9);
-  max-width: 52rem;
+  min-width: 0;
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  border: var(--hairline) solid var(--ink);
+  background: var(--surface);
 }
 
 .formTitle {
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   font-weight: 700;
+  line-height: 1.1;
 }
 
 .formNote {
   max-width: 52ch;
   padding: var(--space-3) var(--space-4);
   border-left: 2px solid var(--control);
-  background: var(--surface);
+  background: var(--paper);
   color: var(--graphite);
   font-size: var(--text-sm);
 }
@@ -100,10 +131,10 @@
   gap: var(--space-5);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   .fieldRow {
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--gutter);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-5);
   }
 }
 
@@ -111,6 +142,7 @@
   position: relative;
   display: grid;
   gap: var(--space-2);
+  min-width: 0;
 }
 
 .label {
@@ -121,17 +153,18 @@
 .field input,
 .field textarea {
   width: 100%;
-  min-height: var(--tap);
-  padding: 0.6rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--control);
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--control);
   border-radius: 0;
-  background: transparent;
+  background: var(--paper);
   color: var(--ink);
   font: inherit;
   /* 16px minimum so iOS Safari does not zoom the page on focus. */
   font-size: max(1rem, var(--text-base));
-  transition: border-color var(--dur-fast) var(--ease-out);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .field textarea {
@@ -142,19 +175,20 @@
 
 .field input:hover,
 .field textarea:hover {
-  border-bottom-color: var(--ink);
+  border-color: var(--ink);
 }
 
 .field input:focus-visible,
 .field textarea:focus-visible {
   outline: none;
-  border-bottom: 2px solid var(--signal);
-  margin-bottom: -1px;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 1px var(--signal);
 }
 
 .field[data-invalid] input,
 .field[data-invalid] textarea {
-  border-bottom-color: var(--error);
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
 }
 
 .error {
@@ -177,24 +211,33 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3) var(--space-5);
 }
 
 .submit {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 3.25rem;
   padding-inline: var(--space-6);
-  border: 0;
+  border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.submit::after {
+  content: '→';
 }
 
 .submit:hover {
+  border-color: var(--signal);
   background: var(--signal);
   color: var(--on-signal);
 }
@@ -206,12 +249,20 @@
 
 .fieldset:disabled .submit {
   cursor: not-allowed;
+  border-color: var(--control);
   background: var(--control);
   color: var(--paper);
 }
 
+@media (max-width: 39.99rem) {
+  .submit {
+    width: 100%;
+  }
+}
+
 .formStatus {
-  flex: 1 1 18rem;
+  flex: 1 1 16rem;
+  min-width: 0;
   font-size: var(--text-sm);
   color: var(--graphite);
 }

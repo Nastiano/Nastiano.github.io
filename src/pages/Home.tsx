@@ -1,3 +1,4 @@
+import { BackToTop } from '../components/BackToTop/BackToTop.tsx'
 import { Contact } from '../components/Contact/Contact.tsx'
 import { Footer } from '../components/Footer/Footer.tsx'
 import { Header } from '../components/Header/Header.tsx'
@@ -29,6 +30,7 @@ export function Home() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   )
 }

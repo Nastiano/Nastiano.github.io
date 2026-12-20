@@ -65,8 +65,6 @@ export function pageMeta(lang: Lang, route: Route): PageMeta {
         description: copy.summary,
       }
     }
-    case 'brand':
-      return { ...base, title: `${m.brand.title} | ${site.owner}`, description: m.brand.intro }
     case 'notFound':
       return {
         ...base,
@@ -150,7 +148,6 @@ export function llmsTxt(): string {
     '',
     '## Optional',
     '',
-    `- [Brand board](${absolute('en', { name: 'brand' })}): the visual system behind the site.`,
     `- [GitHub](${site.links.github})`,
     '',
   ].join('\n')

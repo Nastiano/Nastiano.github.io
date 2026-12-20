@@ -142,8 +142,8 @@ test('filtering keeps complete rows and announces the result', async ({ page }, 
     .toBeGreaterThan(1000)
 
   await page.getByRole('button', { name: /^Backend/ }).click()
-  await expect(page.getByRole('article')).toHaveCount(3)
-  await expect(page.getByText('Showing 3 of 10 projects')).toBeVisible()
+  await expect(page.getByRole('article')).toHaveCount(5)
+  await expect(page.getByText('Showing 5 of 15 projects')).toBeVisible()
   await page.locator('#work').scrollIntoViewIfNeeded()
   await page.waitForTimeout(700)
   await page.locator('#work').screenshot({ path: `test-results/screens/${testInfo.project.name}-filter.png` })

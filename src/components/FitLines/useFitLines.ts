@@ -79,6 +79,9 @@ export function useFitLines(ref: RefObject<HTMLElement | null>, set: LineSet, op
       whiteSpace: 'nowrap',
       fontSize: '100px',
       pointerEvents: 'none',
+      // Under reduced motion the global 1ms transition would animate font-variation-settings, so a synchronous
+      // measurement would still see the previous width axis. The probe must change instantly.
+      transition: 'none',
     })
     host.appendChild(probe)
 

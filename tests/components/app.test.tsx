@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { App } from '../../src/App.tsx'
 
 describe('home page', () => {
@@ -21,14 +21,14 @@ describe('home page', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Diseño interfaces. Desarrollo soluciones.' })).toBeTruthy()
     expect(screen.getAllByRole('link', { name: 'Trabajo' }).length).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { level: 2, name: 'Proyectos Seleccionados' })).toBeTruthy()
-    expect(screen.getAllByRole('link', { name: /^Ir a la demo/ })).toHaveLength(10)
+    expect(screen.getAllByRole('link', { name: /^Ir a la demo/ })).toHaveLength(15)
   })
 
   it('links every card to its own live demo and repository, with a real screenshot', () => {
     render(<App />)
-    const repos = ['taskflow-mvp', 'stockroom-mvp', 'leadspace-mvp', 'slot-booking-mvp', 'ledger-finance-mvp', 'forma-design-system', 'objects-ecommerce-mvp', 'resolve-support-mvp', 'endpoint-api-explorer', 'pulse-analytics-mvp']
+    const repos = ['taskflow-mvp', 'stockroom-mvp', 'leadspace-mvp', 'slot-booking-mvp', 'ledger-finance-mvp', 'forma-design-system', 'objects-ecommerce-mvp', 'resolve-support-mvp', 'endpoint-api-explorer', 'pulse-analytics-mvp', 'statusly-api-monitor', 'focus-productivity-timer', 'jsonlab-developer-toolkit', 'splitmini-expense-splitter', 'linkly-url-shortener']
     const cards = screen.getAllByRole('article')
-    expect(cards).toHaveLength(10)
+    expect(cards).toHaveLength(15)
     cards.forEach((card, i) => {
       const demo = within(card).getByRole('link', { name: /^Go to demo/ })
       expect(demo.getAttribute('href')).toBe(`https://nastiano.github.io/${repos[i]}/`)
@@ -43,14 +43,14 @@ describe('home page', () => {
   it('filters projects and announces how many are shown', async () => {
     const user = userEvent.setup()
     render(<App />)
-    expect(screen.getAllByRole('article')).toHaveLength(10)
+    expect(screen.getAllByRole('article')).toHaveLength(15)
 
     const backend = screen.getByRole('button', { name: /^Backend/ })
     await user.click(backend)
 
     expect(backend.getAttribute('aria-pressed')).toBe('true')
-    expect(screen.getAllByRole('article')).toHaveLength(3)
-    expect(screen.getByText('Showing 3 of 10 projects')).toBeTruthy()
+    expect(screen.getAllByRole('article')).toHaveLength(5)
+    expect(screen.getByText('Showing 5 of 15 projects')).toBeTruthy()
     expect(screen.getByRole('heading', { level: 3, name: /Endpoint/ })).toBeTruthy()
   })
 
@@ -75,11 +75,11 @@ describe('home page', () => {
     render(<App />)
     const contact = within(document.getElementById('contact') as HTMLElement)
     expect(contact.queryByText('To be added')).toBeNull()
-    expect(contact.getByRole('link', { name: /github\.com\/Nastiano/ })).toBeTruthy()
-    expect(contact.getByRole('link', { name: /ignacio\.hormazaval@usm\.cl/ }).getAttribute('href')).toBe(
-      'mailto:ignacio.hormazaval@usm.cl',
-    )
-    expect(contact.getByRole('link', { name: /linkedin/i }).getAttribute('href')).toBe(
+    expect(contact.getByRole('link', { name: /^Go to GitHub/ }).getAttribute('href')).toBe('https://github.com/Nastiano')
+    // The address is never printed on the page: accounts are reached through buttons only.
+    expect(contact.queryByText(/ignacio\.hormazaval@usm\.cl/)).toBeNull()
+    expect(contact.queryByRole('link', { name: /usm\.cl/ })).toBeNull()
+    expect(contact.getByRole('link', { name: /^Go to LinkedIn/ }).getAttribute('href')).toBe(
       'https://www.linkedin.com/in/ignacio-hormazabal-9048b9282',
     )
 
@@ -105,5 +105,16 @@ describe('home page', () => {
     expect(ids).toEqual(['work', 'about', 'toolkit', 'process', 'beyond', 'contact'])
     expect(screen.getByRole('heading', { level: 2, name: 'Development process' })).toBeTruthy()
     expect(screen.queryByText(/Placeholder until a real image/)).toBeNull()
+  })
+
+  it('scrolls to the top when the name is pressed on the home page, and offers a back-to-top button', async () => {
+    const user = userEvent.setup()
+    const scrollTo = vi.fn()
+    window.scrollTo = scrollTo as unknown as typeof window.scrollTo
+    render(<App />)
+    await user.click(screen.getAllByRole('link', { name: /home|inicio/i })[0])
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }))
+    expect(window.location.pathname).toBe('/')
+    expect(document.querySelector('button[data-visible]')).not.toBeNull()
   })
 })

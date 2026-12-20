@@ -73,12 +73,4 @@ describe('routing', () => {
     expect(window.location.pathname).toBe('/es/')
     expect(document.head.querySelector('meta[name="robots"]')).toBeNull()
   })
-
-  it('links the footer to the brand board', async () => {
-    const user = userEvent.setup()
-    render(<App />)
-    await user.click(screen.getByRole('link', { name: 'Design spec' }))
-    expect(window.location.pathname).toBe('/brand/')
-    expect(screen.getByRole('heading', { level: 1, name: /Brand board/ })).toBeTruthy()
-  })
 })

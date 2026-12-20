@@ -28,7 +28,7 @@ describe('pageMeta', () => {
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Técnica Federico Santa María' },
       sameAs: ['https://github.com/Nastiano', 'https://www.linkedin.com/in/ignacio-hormazabal-9048b9282'],
     })
-    expect(pageMeta('en', { name: 'brand' }).jsonLd).toBeNull()
+    expect(pageMeta('en', { name: 'work', slug: 'linkly' }).jsonLd).toBeNull()
   })
 
   it('keeps the not-found page out of search results', () => {
@@ -52,9 +52,9 @@ describe('renderHead', () => {
 describe('sitemap and robots', () => {
   it('lists the 24 public pages with alternates and no 404', () => {
     const xml = sitemapXml()
-    expect(xml.match(/<url>/g)).toHaveLength(24)
+    expect(xml.match(/<url>/g)).toHaveLength(32)
     expect(xml).not.toContain('404')
-    expect(xml).toContain('<loc>https://nastiano.github.io/es/brand/</loc>')
+    expect(xml).toContain('<loc>https://nastiano.github.io/es/work/linkly/</loc>')
   })
 
   it('points crawlers at the sitemap', () => {
@@ -64,8 +64,8 @@ describe('sitemap and robots', () => {
   it('summarises the site for language models without overstating project status', () => {
     const text = llmsTxt()
     expect(text.startsWith('# Ignacio Hormazabal\n')).toBe(true)
-    expect(text.match(/^- \[/gm)).toHaveLength(12)
-    expect(text.match(/ Demo: https:\/\/nastiano\.github\.io\/[a-z-]+\/ \(/g)).toHaveLength(10)
+    expect(text.match(/^- \[/gm)).toHaveLength(16)
+    expect(text.match(/ Demo: https:\/\/nastiano\.github\.io\/[a-z-]+\/ \(/g)).toHaveLength(15)
     expect(text).toContain('Source: https://github.com/Nastiano/pulse-analytics-mvp')
     expect(text).not.toMatch(/student|production/i)
   })

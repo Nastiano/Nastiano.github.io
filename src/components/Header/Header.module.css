@@ -59,6 +59,13 @@
   gap: clamp(var(--space-4), 1.7vw, var(--space-5));
 }
 
+.navLink[aria-current='location'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+  text-decoration-color: var(--signal);
+}
+
 .navLink {
   display: inline-flex;
   align-items: center;

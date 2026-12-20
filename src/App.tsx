@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { Backdrop } from './components/Backdrop/Backdrop.tsx'
 import { I18nProvider } from './i18n/I18nProvider.tsx'
-import { BrandBoard } from './pages/BrandBoard.tsx'
 import { CaseStudy } from './pages/CaseStudy.tsx'
 import { Home } from './pages/Home.tsx'
 import { NotFound } from './pages/NotFound.tsx'
@@ -20,7 +19,6 @@ function Page() {
       <Head meta={meta} />
       {route.name === 'home' && <Home />}
       {route.name === 'work' && <CaseStudy key={route.slug} slug={route.slug} />}
-      {route.name === 'brand' && <BrandBoard />}
       {route.name === 'notFound' && <NotFound />}
     </>
   )

@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { site } from '../../config/site.ts'
 import { useI18n } from '../../i18n/context.ts'
-import { cx } from '../../lib/hooks.ts'
 import { FitLines } from '../FitLines/FitLines.tsx'
 import { ContactForm } from './ContactForm.tsx'
 import styles from './Contact.module.css'
@@ -14,28 +13,16 @@ export function ExternalIcon() {
   )
 }
 
-interface Channel {
-  label: string
-  value: string | null
-  href: string | null
-  external: boolean
-}
-
 export function Contact() {
   const { m } = useI18n()
   const sectionRef = useRef<HTMLElement>(null)
   const { email, github, linkedin } = site.links
 
-  const channels: Channel[] = [
-    { label: m.contact.channels.email, value: email, href: email ? `mailto:${email}` : null, external: false },
-    { label: m.contact.channels.github, value: github.replace(/^https:\/\//, ''), href: github, external: true },
-    {
-      label: m.contact.channels.linkedin,
-      value: linkedin ? linkedin.replace(/^https:\/\/(www\.)?/, '') : null,
-      href: linkedin,
-      external: true,
-    },
-  ]
+  // Accounts are reached through buttons only: no address or handle is printed on the page.
+  const accounts = [
+    { name: 'GitHub', href: github },
+    { name: 'LinkedIn', href: linkedin },
+  ].filter((account): account is { name: string; href: string } => Boolean(account.href))
 
   return (
     <section ref={sectionRef} id="contact" className={styles.contact} aria-labelledby="contact-title">
@@ -50,34 +37,25 @@ export function Contact() {
           portraitUntil={1100}
           reveal="view"
         />
-        <dl className={cx('grid', styles.channels)}>
-          {channels.map((channel) => (
-            <div key={channel.label} className={styles.channel}>
-              <dt>{channel.label}</dt>
-              <dd>
-                {channel.href && channel.value ? (
-                  <a
-                    href={channel.href}
-                    className={cx('link', styles.value)}
-                    target={channel.external ? '_blank' : undefined}
-                    rel={channel.external ? 'noreferrer' : undefined}
-                  >
-                    {channel.value}
-                    {channel.external && (
-                      <>
-                        <ExternalIcon />
-                        <span className="sr-only"> {m.a11y.newTab}</span>
-                      </>
-                    )}
+        <div className={styles.layout}>
+          <aside className={styles.accounts} aria-labelledby="accounts-title">
+            <h3 id="accounts-title" className={styles.accountsTitle}>
+              {m.contact.accounts}
+            </h3>
+            <ul className={styles.accountList}>
+              {accounts.map((account) => (
+                <li key={account.name}>
+                  <a href={account.href} className={styles.account} target="_blank" rel="noreferrer">
+                    <span>{m.contact.go(account.name)}</span>
+                    <ExternalIcon />
+                    <span className="sr-only"> {m.a11y.newTab}</span>
                   </a>
-                ) : (
-                  <span className={styles.pending}>{m.contact.pending}</span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <ContactForm to={email} />
+                </li>
+              ))}
+            </ul>
+          </aside>
+          <ContactForm to={email} />
+        </div>
       </div>
     </section>
   )

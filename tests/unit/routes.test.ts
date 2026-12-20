@@ -34,9 +34,9 @@ describe('pathFor and prerenderPages', () => {
   const pages = prerenderPages()
 
   it('lists every page once in both languages, plus the 404 page', () => {
-    expect(pages).toHaveLength(25)
-    expect(new Set(pages.map((page) => page.file)).size).toBe(25)
-    expect(pages.filter((page) => page.lang === 'es')).toHaveLength(12)
+    expect(pages).toHaveLength(33)
+    expect(new Set(pages.map((page) => page.file)).size).toBe(33)
+    expect(pages.filter((page) => page.lang === 'es')).toHaveLength(16)
     expect(pages.at(-1)?.file).toBe('404.html')
   })
 

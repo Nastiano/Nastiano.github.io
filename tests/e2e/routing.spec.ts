@@ -26,7 +26,6 @@ test('every page is served as static HTML with its own metadata', async ({ reque
       title: 'Objects — E-commerce | Ignacio Hormazabal',
       canonical: 'https://nastiano.github.io/es/work/objects/',
     },
-    { path: '/brand/', title: 'Brand board | Ignacio Hormazabal', canonical: 'https://nastiano.github.io/brand/' },
   ]
   for (const page of pages) {
     const response = await request.get(page.path)

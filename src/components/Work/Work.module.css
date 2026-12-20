@@ -115,7 +115,7 @@
 
 .list {
   row-gap: clamp(var(--space-7), 5vw, var(--space-9));
-  align-items: start;
+  align-items: stretch;
 }
 
 .item {
@@ -137,6 +137,8 @@
 .card {
   position: relative;
   display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
   gap: var(--space-4);
   container: card / inline-size;
 }
@@ -233,6 +235,8 @@
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  /* name, summary, focus, stack (takes the spare height), status, actions: rows line up across a card row. */
+  grid-template-rows: auto auto auto 1fr auto auto;
   column-gap: var(--space-4);
   row-gap: var(--space-2);
 }
@@ -280,6 +284,7 @@
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: var(--space-2);
   margin-top: var(--space-1);
 }

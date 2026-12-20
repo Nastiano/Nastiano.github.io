@@ -1,26 +1,22 @@
 /**
- * Editorial grid rhythm. Spans are assigned by position in the (filtered) list, so every
- * filter result still fills complete rows with varied proportions.
+ * Project grid: three equal cards per row on desktop, two on tablet, one on a phone. Every cover shares one
+ * aspect ratio, so a row always lines up whatever the screenshots look like. Spans are assigned by position in
+ * the (filtered) list, so a partial last row simply keeps the same card width.
  */
 export type Row = readonly number[]
 
-/** 12-column desktop rhythm: wide + narrow, square + landscape, three portraits, landscape + square, full-bleed. */
-export const DESKTOP_ROWS: readonly Row[] = [[8, 4], [5, 7], [4, 4, 4], [7, 5], [12]]
+/** 12-column desktop: three cards of four columns. */
+export const DESKTOP_ROWS: readonly Row[] = [[4, 4, 4]]
 /** 6-column tablet rhythm. */
-export const TABLET_ROWS: readonly Row[] = [[6], [3, 3]]
+export const TABLET_ROWS: readonly Row[] = [[3, 3]]
 
-const DESKTOP_PARTIAL: Readonly<Record<number, Row>> = { 1: [12], 2: [7, 5] }
-const TABLET_PARTIAL: Readonly<Record<number, Row>> = { 1: [6] }
+const DESKTOP_PARTIAL: Readonly<Record<number, Row>> = { 1: [4], 2: [4, 4] }
+const TABLET_PARTIAL: Readonly<Record<number, Row>> = { 1: [3] }
 
 /** Cover aspect ratio by column span. */
 export const RATIOS: Readonly<Record<number, string>> = {
-  12: '21 / 9',
-  8: '16 / 10',
-  7: '3 / 2',
-  6: '16 / 10',
-  5: '1 / 1',
-  4: '4 / 5',
-  3: '4 / 5',
+  4: '16 / 10',
+  3: '16 / 10',
 }
 
 export function assignSpans(count: number, rows: readonly Row[], partial: Readonly<Record<number, Row>>): number[] {
