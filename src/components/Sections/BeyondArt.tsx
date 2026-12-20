@@ -79,19 +79,23 @@ export function UvArt() {
   )
 }
 
-export function PbrArt() {
+/** The same mesh with a texture applied: alternating painted faces over the shaded form. */
+export function TexturedArt() {
   return (
     <svg viewBox="0 0 120 120" className="beyond-art" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="beyond-pbr" cx="36%" cy="32%" r="75%">
-          <stop offset="0" stopColor="var(--ink)" stopOpacity="0.04" />
-          <stop offset="0.45" stopColor="var(--ink)" stopOpacity="0.32" />
-          <stop offset="1" stopColor="var(--ink)" stopOpacity="0.88" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="60" cy="98" rx="26" ry="5" fill="var(--ink)" fillOpacity="0.14" />
-      <circle cx="60" cy="56" r="36" fill="url(#beyond-pbr)" stroke="var(--ink)" strokeOpacity="0.5" strokeWidth="0.8" />
-      <ellipse cx="46" cy="40" rx="8" ry="5" transform="rotate(-35 46 40)" fill="var(--paper)" fillOpacity="0.7" />
+      <g stroke="var(--ink)" strokeWidth="0.8" strokeLinejoin="round">
+        {MESH_FACES.map(([points, opacity], index) => (
+          <g key={points}>
+            <polygon points={points} fill="var(--ink)" fillOpacity={opacity * 0.5} />
+            <polygon
+              points={points}
+              fill="var(--signal)"
+              fillOpacity={index % 2 === 0 ? 0.55 : 0.2}
+              stroke="none"
+            />
+          </g>
+        ))}
+      </g>
     </svg>
   )
 }

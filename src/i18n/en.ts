@@ -233,7 +233,7 @@ export const en = {
       refs: [
         { name: 'Low-poly mesh', note: 'Few, clean faces' },
         { name: 'UV map', note: 'Unwrapped for texturing' },
-        { name: 'PBR material', note: 'Light-aware shading' },
+        { name: 'Textured mesh', note: 'Texture painted over the UVs' },
       ],
     },
     learning: {

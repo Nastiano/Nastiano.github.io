@@ -226,7 +226,7 @@ export const es: Messages = {
       refs: [
         { name: 'Malla low-poly', note: 'Pocas caras, limpias' },
         { name: 'Mapa UV', note: 'Desplegado para texturizar' },
-        { name: 'Material PBR', note: 'Sombreado según la luz' },
+        { name: 'Mesh texturizado', note: 'Textura pintada sobre las UV' },
       ],
     },
     learning: {

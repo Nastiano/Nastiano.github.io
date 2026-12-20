@@ -10,12 +10,12 @@ import {
   ShieldIcon,
   SparkIcon,
 } from "../Icons/Icons.tsx";
-import { MeshArt, PbrArt, UvArt } from "./BeyondArt.tsx";
+import { MeshArt, TexturedArt, UvArt } from "./BeyondArt.tsx";
 import styles from "./Sections.module.css";
 
 const TOOL_ICONS = [CubeIcon, BrushIcon, LayersIcon];
 const TOPIC_ICONS = [ShieldIcon, LockIcon, LayoutIcon, SparkIcon];
-const REF_ART = [MeshArt, UvArt, PbrArt];
+const REF_ART = [MeshArt, UvArt, TexturedArt];
 
 /** Supplementary interests: kept quieter than the software work on purpose. */
 export function Beyond() {
