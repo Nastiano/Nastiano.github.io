@@ -52,7 +52,9 @@ export function MobileMenu() {
       </button>
       <dialog id="site-menu" ref={dialogRef} className={styles.dialog} aria-label={m.a11y.menu}>
         <div className={styles.dialogTop}>
-          <Wordmark />
+          <span className={styles.dialogBrand}>
+            <Wordmark />
+          </span>
           <button type="button" className={styles.closeButton} onClick={close}>
             {m.a11y.closeMenu}
           </button>
