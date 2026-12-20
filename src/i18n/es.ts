@@ -222,6 +222,12 @@ export const es: Messages = {
         { name: 'Substance Painter', level: 'Conocimiento básico' },
         { name: 'Photoshop', level: 'Edición de imágenes y preparación de texturas' },
       ],
+      refsTitle: 'Referencia: el flujo de trabajo',
+      refs: [
+        { name: 'Malla low-poly', note: 'Pocas caras, limpias' },
+        { name: 'Mapa UV', note: 'Desplegado para texturizar' },
+        { name: 'Material PBR', note: 'Sombreado según la luz' },
+      ],
     },
     learning: {
       title: 'Intereses actuales y aprendizaje autodirigido',

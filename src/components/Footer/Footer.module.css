@@ -20,6 +20,20 @@
   min-height: var(--tap);
 }
 
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.icon {
+  flex: none;
+  font-size: 1.15em;
+}
+
 .lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   margin-left: auto;
 }

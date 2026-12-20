@@ -229,6 +229,12 @@ export const en = {
         { name: 'Substance Painter', level: 'Basic knowledge' },
         { name: 'Photoshop', level: 'Image editing and texture preparation' },
       ],
+      refsTitle: 'Reference: the workflow',
+      refs: [
+        { name: 'Low-poly mesh', note: 'Few, clean faces' },
+        { name: 'UV map', note: 'Unwrapped for texturing' },
+        { name: 'PBR material', note: 'Light-aware shading' },
+      ],
     },
     learning: {
       title: 'Current interests and self-directed learning',

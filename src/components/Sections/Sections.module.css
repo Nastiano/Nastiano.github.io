@@ -377,8 +377,70 @@
   font-size: var(--text-sm);
 }
 
-.tools dt {
+.tools dt,
+.topics dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
   font-weight: 600;
+}
+
+.itemIcon {
+  flex: none;
+  font-size: 1.25em;
+  color: var(--signal);
+}
+
+.refsTitle {
+  margin-top: var(--space-6);
+  color: var(--graphite);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.refs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.ref figure {
+  display: grid;
+  gap: var(--space-2);
+  height: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--hairline) solid var(--rule);
+  background: var(--paper);
+}
+
+.ref svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.ref figcaption {
+  display: grid;
+  gap: 0.1rem;
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+.ref figcaption span {
+  color: var(--graphite);
+}
+
+@media (max-width: 29.99rem) {
+  .refs {
+    grid-template-columns: 1fr;
+  }
+
+  .ref figure {
+    grid-template-columns: 5.5rem 1fr;
+    align-items: center;
+  }
 }
 
 /* The narrowest phones (320px) stack the level under the tool name. */
@@ -406,9 +468,6 @@
   border-top: var(--hairline) solid var(--rule);
 }
 
-.topics dt {
-  font-weight: 600;
-}
 
 .topics dd {
   color: var(--graphite);

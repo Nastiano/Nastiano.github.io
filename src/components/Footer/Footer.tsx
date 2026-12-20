@@ -1,7 +1,7 @@
 import { site } from '../../config/site.ts'
 import { useI18n } from '../../i18n/context.ts'
 import { cx } from '../../lib/hooks.ts'
-import { ExternalIcon } from '../Contact/Contact.tsx'
+import { ArrowUpIcon, GlobeIcon, PinIcon } from '../Icons/Icons.tsx'
 import { LanguageSelector } from '../Header/controls.tsx'
 import { scrollToTop } from '../../lib/scroll.ts'
 import styles from './Footer.module.css'
@@ -15,12 +15,10 @@ export function Footer() {
           <p>
             © {site.year} {site.owner}
           </p>
-          <p>{m.footer.place}</p>
-          <a href={site.links.github} className={cx('link', styles.link)} target="_blank" rel="noreferrer">
-            GitHub
-            <ExternalIcon />
-            <span className="sr-only"> {m.a11y.newTab}</span>
-          </a>
+          <p className={styles.place}>
+            <PinIcon className={styles.icon} />
+            {m.footer.place}
+          </p>
           <a
             href="#top"
             className={cx('link', styles.link)}
@@ -30,9 +28,13 @@ export function Footer() {
               if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search)
             }}
           >
+            <ArrowUpIcon className={styles.icon} />
             {m.footer.backToTop}
           </a>
-          <LanguageSelector className={styles.lang} />
+          <div className={styles.lang}>
+            <GlobeIcon className={styles.icon} />
+            <LanguageSelector />
+          </div>
         </div>
       </div>
     </footer>
